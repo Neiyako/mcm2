@@ -1,0 +1,825 @@
+{
+  "values": {
+    "auditRealRows": 210384.0,
+    "auditHoldRows": 52560.0,
+    "auditSimRows": 210384.0,
+    "fillRealPct": 8.064301467792227,
+    "fillHoldPct": 7.239345509893455,
+    "fillSimPct": 4.207544299946764,
+    "qcZeroRealPct": 53.11620655563161,
+    "rhGtHundredPct": 4.468971024412503,
+    "thermoMae": 6.7726474005166e-05,
+    "supersatReal": 9402.0,
+    "fillSOneCount": 133.0,
+    "fillSFourCount": 7775.0,
+    "ksT": 0.022258111885899212,
+    "wT": 0.04878844098231104,
+    "ksQ": 0.02975143227126148,
+    "wQ": 0.06748611118834054,
+    "ksRh": 0.05953944307148251,
+    "wRh": 0.062136797109198845,
+    "ksU": 0.027930887011095307,
+    "wU": 0.05412809251835668,
+    "ksV": 0.015487369089680736,
+    "wV": 0.027435015213045744,
+    "ksW": 0.02627980342797026,
+    "wW": 0.04801272080022874,
+    "acfTRealEight": 0.9601215830813572,
+    "acfTSimEight": 0.7373570083511575,
+    "acfRhRealEight": 0.6015505126115733,
+    "acfRhSimEight": 0.43556703890867904,
+    "acfWRealEight": 0.2776769179655673,
+    "acfWSimEight": 0.20452499852915598,
+    "rebuildKt": 0.015279039445821263,
+    "ceilingProvided": 0.6782841397393979,
+    "ceilingStrict": 0.6885380505998394,
+    "ceilingCalibrated": 0.6782842838037779,
+    "holdRsq": 0.6883032480169942,
+    "holdRmse": 1.878452180245525e-08,
+    "holdMae": 7.575533743603714e-09,
+    "holdBias": 1.7778258765618176e-10,
+    "holdPearson": 0.8296687162462622,
+    "holdNegPct": 15.395344067275152,
+    "valRsq": 0.663047553791795,
+    "effEta": 1.0147712554232002,
+    "etaLow": 0.9839101178248595,
+    "etaHigh": 1.0449745469497826,
+    "rsqCiLow": 0.6673706278497245,
+    "rsqCiHigh": 0.7087896616274004,
+    "strictEta": 0.9996589838678622,
+    "xgbHoldRsq": 0.6791571784041228,
+    "lgbmHoldRsq": 0.6777617584530293,
+    "rfHoldRsq": 0.6742312880739412,
+    "olsHoldRsq": 0.5902855506867337,
+    "xgbNegPct": 28.468874987180804,
+    "mlpFitSeconds": 29.5494,
+    "annualTrue": 60366935.26945484,
+    "annualPred": 61010833.060768455,
+    "annualBiasPct": 1.0666398558076606,
+    "totalRelRmsePct": 48.220483582270276,
+    "totalCorr": 0.8941888427848217,
+    "monthlyBiasStdPct": 3.358605297482787,
+    "conformalCoverage": 0.8833350425597375,
+    "conformalWidth": 3.906249823835342e-08,
+    "groupCoverage": 0.9021228591939289,
+    "groupWidth": 3.5216971807742885e-08,
+    "maxResidMae": 2.0534945361140233e-08,
+    "maxResidMaeStrat": "[75,100)",
+    "lowRhMae": 3.500032997062916e-10,
+    "ablThermoRmseDelta": 1.0093171639111218e-08,
+    "ablThermoRsqDelta": -0.5112108949875667,
+    "ablDynRmseDelta": -2.224094097646935e-10,
+    "blockSeLow": 0.009010422992823374,
+    "blockSeHigh": 0.011315921023682859,
+    "linearHeadRsq": 0.6882493348947105,
+    "linearHeadNegPct": 20.340477899702595,
+    "softplusRsq": 0.6861437329432001,
+    "softplusNegPct": 0.0,
+    "annualNineteen": 57745493.007035956,
+    "annualTwenty": 51553890.199457966,
+    "annualTwentyOne": 59435393.67938673,
+    "annualTwentyTwo": 58486445.784305,
+    "annualTwentyThree": 60366935.26945484,
+    "trainMeanAnnual": 56805305.667546414,
+    "holdVsTrainPct": 6.269888983175087,
+    "interannualSpreadPct": 13.874590387833374,
+    "seasonalAmp": 8.912473517503564,
+    "peakMonth": 8.0,
+    "dryMonth": 11.0,
+    "weightSixHundredPct": 32.768932972016884,
+    "weightFiveHundredPct": 33.1836513494222,
+    "weightFourHundredPct": 34.047415678560945,
+    "looMinPct": -5.5821387022547135,
+    "looMaxPct": 3.8040035271291517,
+    "looLevelSixPct": -34.32069962910032,
+    "looLevelFivePct": 0.3612695963299162,
+    "looLevelFourPct": 34.00670675589035,
+    "rSim": 19809.114584348354,
+    "rReal": 19755.66089401211,
+    "deltaMix": 0.0026984391507572634,
+    "spreadMix": 0.011679829610406,
+    "rhoStar": 1.0054188018845691,
+    "priceRatio": 1.2,
+    "budgetTotal": 50000.0,
+    "simSamples": 50000.0,
+    "realSamples": 41666.66666666667,
+    "armERmse": 19809.114584348354,
+    "armERsq": 0.630344808168642,
+    "armDRmse": 19658.00501897443,
+    "armDRsq": 0.6445144175800945,
+    "armCRmse": 19578.80083369403,
+    "armCRsq": 0.647617611154391,
+    "armBRmse": 19793.072159947187,
+    "armBRsq": 0.6434038791229308,
+    "armARmse": 19755.66089401211,
+    "armARsq": 0.6440388200710037,
+    "refHoldRsq": 0.68325399844978,
+    "refDelta": 0.013810163981729122,
+    "refSpread": 0.016307424132866306,
+    "refRhoStar": 1.028203210318868
+  },
+  "metadata": {
+    "auditRealRows": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "auditHoldRows": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "auditSimRows": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "fillRealPct": {
+      "source": "outputs/data_audit.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "fillHoldPct": {
+      "source": "outputs/data_audit.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "fillSimPct": {
+      "source": "outputs/data_audit.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "qcZeroRealPct": {
+      "source": "outputs/data_audit.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "rhGtHundredPct": {
+      "source": "outputs/data_audit.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "thermoMae": {
+      "source": "outputs/data_audit.json",
+      "digits": 5,
+      "sci": false,
+      "unit": ""
+    },
+    "supersatReal": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "fillSOneCount": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "fillSFourCount": {
+      "source": "outputs/data_audit.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "ksT": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wT": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ksQ": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wQ": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ksRh": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wRh": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ksU": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wU": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ksV": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wV": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ksW": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "wW": {
+      "source": "outputs/fidelity_by_variable.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "acfTRealEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "acfTSimEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "acfRhRealEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "acfRhSimEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "acfWRealEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "acfWSimEight": {
+      "source": "outputs/acf_profile.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "rebuildKt": {
+      "source": "outputs/simulator_rebuild_comparison.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ceilingProvided": {
+      "source": "outputs/ceiling.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ceilingStrict": {
+      "source": "outputs/ceiling.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "ceilingCalibrated": {
+      "source": "outputs/ceiling.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "holdRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "holdRmse": {
+      "source": "outputs/model_competition.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "holdMae": {
+      "source": "outputs/model_competition.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "holdBias": {
+      "source": "outputs/model_competition.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "holdPearson": {
+      "source": "outputs/model_competition.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "holdNegPct": {
+      "source": "outputs/model_competition.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "valRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "effEta": {
+      "source": "outputs/bootstrap_ci.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "etaLow": {
+      "source": "outputs/bootstrap_ci.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "etaHigh": {
+      "source": "outputs/bootstrap_ci.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "rsqCiLow": {
+      "source": "outputs/bootstrap_ci.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "rsqCiHigh": {
+      "source": "outputs/bootstrap_ci.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "strictEta": {
+      "source": "derived",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "xgbHoldRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "lgbmHoldRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "rfHoldRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "olsHoldRsq": {
+      "source": "outputs/model_competition.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "xgbNegPct": {
+      "source": "outputs/model_competition.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "mlpFitSeconds": {
+      "source": "outputs/model_competition.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "annualTrue": {
+      "source": "validation/total_error.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualPred": {
+      "source": "validation/total_error.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualBiasPct": {
+      "source": "validation/total_error.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "totalRelRmsePct": {
+      "source": "validation/total_error.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "totalCorr": {
+      "source": "validation/total_error.json",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "monthlyBiasStdPct": {
+      "source": "validation/total_error.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "conformalCoverage": {
+      "source": "validation/conformal.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "conformalWidth": {
+      "source": "validation/conformal.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "groupCoverage": {
+      "source": "validation/conformal.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "groupWidth": {
+      "source": "validation/conformal.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "maxResidMae": {
+      "source": "validation/residual_by_rh.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "maxResidMaeStrat": {
+      "source": "validation/residual_by_rh.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "lowRhMae": {
+      "source": "validation/residual_by_rh.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "ablThermoRmseDelta": {
+      "source": "validation/ablation.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "ablThermoRsqDelta": {
+      "source": "validation/ablation.csv",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "ablDynRmseDelta": {
+      "source": "validation/ablation.csv",
+      "digits": 3,
+      "sci": true,
+      "unit": ""
+    },
+    "blockSeLow": {
+      "source": "validation/sensitivity_block_size.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "blockSeHigh": {
+      "source": "validation/sensitivity_block_size.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "linearHeadRsq": {
+      "source": "outputs/nonneg_constraint.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "linearHeadNegPct": {
+      "source": "outputs/nonneg_constraint.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "softplusRsq": {
+      "source": "outputs/nonneg_constraint.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "softplusNegPct": {
+      "source": "outputs/nonneg_constraint.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "annualNineteen": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualTwenty": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualTwentyOne": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualTwentyTwo": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "annualTwentyThree": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "trainMeanAnnual": {
+      "source": "outputs/region_totals.json",
+      "digits": 4,
+      "sci": true,
+      "unit": ""
+    },
+    "holdVsTrainPct": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "interannualSpreadPct": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "seasonalAmp": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "peakMonth": {
+      "source": "outputs/region_totals.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "dryMonth": {
+      "source": "outputs/region_totals.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "weightSixHundredPct": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "weightFiveHundredPct": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "weightFourHundredPct": {
+      "source": "outputs/region_totals.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "looMinPct": {
+      "source": "outputs/loo_station.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "looMaxPct": {
+      "source": "outputs/loo_station.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "looLevelSixPct": {
+      "source": "outputs/loo_level.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "looLevelFivePct": {
+      "source": "outputs/loo_level.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "looLevelFourPct": {
+      "source": "outputs/loo_level.csv",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "rSim": {
+      "source": "outputs/budget_decision.json",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "rReal": {
+      "source": "outputs/budget_decision.json",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "deltaMix": {
+      "source": "outputs/budget_decision.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "spreadMix": {
+      "source": "outputs/budget_decision.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "rhoStar": {
+      "source": "outputs/budget_decision.json",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    },
+    "priceRatio": {
+      "source": "outputs/budget_decision.json",
+      "digits": 2,
+      "sci": false,
+      "unit": ""
+    },
+    "budgetTotal": {
+      "source": "outputs/budget_decision.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "simSamples": {
+      "source": "outputs/budget_decision.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "realSamples": {
+      "source": "outputs/budget_decision.json",
+      "digits": 0,
+      "sci": false,
+      "unit": ""
+    },
+    "armERmse": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "armERsq": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "armDRmse": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "armDRsq": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "armCRmse": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "armCRsq": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "armBRmse": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "armBRsq": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "armARmse": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 1,
+      "sci": false,
+      "unit": ""
+    },
+    "armARsq": {
+      "source": "outputs/mix_arms.csv",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "refHoldRsq": {
+      "source": "archived reference/resource_summary.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "refDelta": {
+      "source": "archived reference/resource_summary.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "refSpread": {
+      "source": "archived reference/resource_summary.json",
+      "digits": 4,
+      "sci": false,
+      "unit": ""
+    },
+    "refRhoStar": {
+      "source": "archived reference/resource_summary.json",
+      "digits": 3,
+      "sci": false,
+      "unit": ""
+    }
+  }
+}

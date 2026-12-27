@@ -1,0 +1,376 @@
+%% 题目 E-2026-CWS 正式题面（区域云水资源版）
+%% 编译：xelatex E-2026-CWS_题面.tex   （两遍）
+\documentclass[UTF8, 11pt, a4paper]{ctexart}
+\ctexset{
+  section = {format = \Large\bfseries, number = \arabic{section}.},
+  subsection = {format = \large\bfseries, number = \arabic{section}.\arabic{subsection}},
+}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 题目 E-2026-CWS}
+\fancyhead[R]{\small 区域云水资源总量的估计、验证与观测网配置}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\definecolor{trapbg}{gray}{0.96}\definecolor{traprule}{gray}{0.45}
+\newsavebox{\trapbox}
+\newenvironment{trap}
+  {\par\smallskip\noindent\begin{lrbox}{\trapbox}%
+   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small}
+  {\end{minipage}\end{lrbox}%
+   \fcolorbox{traprule}{trapbg}{\usebox{\trapbox}}\par\smallskip}
+\newcommand{\key}[1]{\textbf{#1}}
+
+\title{\vspace{-2.5cm}
+  \textbf{\Large 题目 E-2026-CWS}\\[0.6em]
+  \textbf{\LARGE 区域云水资源总量的估计、\\[0.2em]模型可信性验证与观测网配置}\\[0.9em]
+  \large Mathematical Contest in Modeling --- 训练题 \\[0.3em]
+  \normalsize 3 人队 · 3 天 · 六问}
+\author{}\date{}
+\begin{document}
+\maketitle\vspace{-1.6cm}
+
+\begin{center}
+\fcolorbox{traprule}{trapbg}{\parbox{0.94\textwidth}{\small
+\textbf{致参赛者。}中心把一份真实的区域高空观测资料交给你们。资料本身有缺陷、有缺测、
+有一个已经过时但仍在服役的仿真产品，也有一个谁都没有去核对过的目标量定义。
+中心不要听你们说"模型效果不错"，中心要的是\textbf{证据}：
+每一个数字都要有验证途径，每一次验证都要有阈值、有结论、有失败时的解释。
+本题的所有资料都是真实的（公开再分析子集），不是编造的随机数。}}
+\end{center}
+
+\section{任务背景}
+
+喜马拉雅南坡东段（$27.5^\circ$--$32.5^\circ$N，$87.5^\circ$--$92.5^\circ$E）是我国云水资源
+开发的重点区域之一。该区域 $300$--$600$\,hPa 上层大气中的凝结水，是人工增雨作业与
+区域水资源调度的基本物质基础。中心的职责是回答一个管理层的问题：
+
+\begin{quote}
+\textbf{"这片区域一年有多少云水资源？什么时候最多？我们的观测网撑得住这个答案吗？
+下一笔预算该花在哪里？"}
+\end{quote}
+
+困难在于：云水资源是一个\textbf{面积分量}，而观测是\textbf{稀疏的}。
+中心目前只有 9 个探空站（编号 S01--S09，见 \texttt{station\_register.csv}）、
+4 个气压层（600/500/400/300\,hPa）、6 小时定时观测。
+一个时次内 9 站 $\times$ 4 层共 36 条记录，而区域总量必须把点观测外推成连续面场再积分。
+因此中心的技术链条是：
+
+\[
+  \text{稀疏观测}\ \longrightarrow\ \text{面场外推模型}\ \longrightarrow\
+  \text{区域总量}\ \longrightarrow\ \text{资源调度与观测网决策}
+\]
+
+链条的每一环都可能出错，而且\textbf{错误会顺着链条放大}。
+上级主管部门给中心的要求只有一句：
+
+\begin{quote}
+\textbf{"不要只给一个数字。给数字，也给这个数字凭什么可信的证据。"}
+\end{quote}
+
+\section{交付给你的资料}
+
+\subsection{数据表（\texttt{数据/}）}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.33\textwidth}rp{0.33\textwidth}@{}}
+\toprule
+文件 & 行数 & 内容 \\
+\midrule
+\texttt{observations\_2019-2022.csv} & 210\,384 & \textbf{真实观测}：2019--2022 年，9 站 $\times$ 4 层 $\times$ 6 小时。这是建模与校准的主资料。 \\
+\texttt{observations\_2023.csv} & 52\,560 & \textbf{留出年真实观测}（2023）。中心把它一并交付，是为了让你们能\textbf{自己}检验模型，而不是只交付训练集。 \\
+\texttt{simulation\_2015-2018.csv} & 210\,384 & 中心\textbf{历史仿真产品}的输出（合成日历 2015--2018，含 \texttt{source} 列）。这是中心上一代同事留下的方法，仍然在用，但\textbf{从未被独立核对过}。 \\
+\texttt{station\_register.csv} & 9 & 站点登记表（编号、经纬度、观测时次、观测层次）。 \\
+\texttt{region\_and\_constants.csv} & 18 & 研究区几何、观测规范与物理常数、预算参数。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三张观测/仿真表的列结构相同：
+
+\begin{center}
+\small\ttfamily
+obs\_id, datetime\_utc, year, station\_id, lat\_deg, lon\_deg, pressure\_hpa,\\
+air\_temp\_K, specific\_humidity\_kgkg, rel\_humidity\_pct,\\
+u\_wind\_ms, v\_wind\_ms, omega\_Pas, cloud\_water\_index\_kgkg, ice\_water\_index\_kgkg
+\end{center}
+
+\subsection{随附说明（\texttt{数据/数据说明.md}、\texttt{数据/target\_definition.md}）}
+
+\begin{itemize}
+  \item \textbf{数据说明}：逐字段的单位与口径、已知缺陷清单、中心历史仿真器的做法。
+  \item \textbf{目标量定义}：\texttt{cloud\_water\_index\_kgkg} 的生成式、参数、
+        不可约噪声的机制，以及中心历史仿真器的完整规格（块重采样 + 再接湿）。
+\end{itemize}
+
+\subsection{区域云水资源总量的口径（本题统一使用）}
+
+中心采用\textbf{三层静力厚度}约定，把云水指数积分成体积量。第 $k$ 层
+（$k=1,2,3$ 分别对应 600--500、500--400、400--300\,hPa）的厚度、空气密度与格点面积为
+
+\[
+  \Delta z_k=\frac{R_d\,\overline{T}_k}{g}\,\ln\!\frac{p_k}{p_{k+1}},\qquad
+  \overline{T}_k=\tfrac12\left(T_k+T_{k+1}\right),\qquad
+  \rho_k=\frac{p_k}{R_d T_k},
+\]
+\[
+  A_{ij}=\Delta\varphi\,\Delta\lambda\,R_{\oplus}^{2}\cos\varphi_{ij},
+  \qquad
+  \Delta\varphi=\Delta\lambda=2.5^\circ .
+\]
+
+区域云水资源总量（每个 6 小时时次一个值）为
+
+\begin{equation}
+  W(t)=\frac{1}{\rho_{\mathrm{water}}}\sum_{k=1}^{3}\sum_{i,j}
+  q_c(i,j,k,t)\;\rho_k(i,j,t)\;A_{ij}\;\Delta z_k(i,j,t),
+  \label{eq:W}
+\end{equation}
+
+其中 $q_c$ 为 \texttt{cloud\_water\_index\_kgkg}，$\rho_{\mathrm{water}}=1000$\,kg\,m$^{-3}$，
+其余常数见 \texttt{region\_and\_constants.csv}。\textbf{300\,hPa 层位于积分顶之上}，
+它不进入式~\eqref{eq:W}，但可作为预测变量。
+
+\begin{trap}
+\textbf{口径提醒。}（1）$q_c$ 是中心自定义的\textbf{云水指数}，其绝对标定见
+\texttt{target\_definition.md}；式~\eqref{eq:W} 给出的 $W$ 因此携带同一标定，
+你在报告中须写明所用单位口径。（2）式~\eqref{eq:W} 是\textbf{逐时}总量；
+年度总量、季节分配由它累加得到。（3）不要用"相对误差"评价总量：某些时次全部格点的
+$q_c=0$，此时相对误差无定义。请用相对量级（例如 RMSE 除以均值）或绝对量加区间。
+\end{trap}
+
+\section{需要完成的任务}
+
+\subsection{任务 (a)\quad 数据审计与质量控制}
+
+资料是上一代同事直接交下来的，中心不清楚它是否"干净"。请完成：
+
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{完整性审计}：统计各表各列的缺测、异常值与取值范围；对每一类异常，
+        判断它是\textbf{物理上不可能}、\textbf{填充值}还是\textbf{真实但极端}。
+        给出可复核的判据（例如把 $q_c=0$、$\mathrm{RH}=0$ 同时出现且温度正常的记录判为填充值）。
+  \item \textbf{处理策略}：对每类异常，给出处理方案（剔除/保留/标记/插补），
+        并\textbf{量化该方案对区域总量估计的影响}（处理前后的年度总量差异）。
+  \item \textbf{缺测的空间结构}：缺测是否在某些站点、某些层、某些季节上集中？
+        这对"用观测估计区域总量"意味着什么？
+\end{enumerate}
+
+\begin{trap}
+\textbf{陷阱。}缺测不是随机的：被填成 0 的记录会同时把 $q_c$、$\mathrm{RH}$ 拉向 0，
+从而在训练集里制造出"极干且无云"的伪样本；如果模型学到的是"$\mathrm{RH}\approx0$ 时
+必有云水指数为 0"这类捷径，它在真实缺测区段上的表现会被严重高估。
+\end{trap}
+
+\subsection{任务 (b)\quad 云水含量的估计模型}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 从状态变量 $(T,q,\mathrm{RH},u,v,w)$ 出发建立 $q_c$ 的估计模型。
+        说明\textbf{为什么不能把 $\mathrm{RH}$ 与 $T$、$q$ 同时当作彼此独立的自变量}，
+        并检查你的模型是否复现了资料中的热力学关系
+        （$\mathrm{RH}=100\,e/e_s(T)$，$e=qp/(0.622+0.378q)$）。
+  \item \textbf{物理一致性}：$q_c\ge 0$；$q_c$ 在 $\mathrm{RH}$ 低于云发生阈值时应为零；
+        $\mathrm{RH}$ 增大时 $q_c$ 不应下降。若你的模型违反其中任何一条，
+        请在报告中说明你如何处理（例如软约束输出头）并\textbf{量化其代价}。
+  \item \textbf{可达上界}：由于目标量含不可约噪声，存在一个任何模型都不能超过的
+        $R^2_{\mathrm{ceil}}$。请\textbf{自行推导并计算}它（目标量定义已公开），
+        然后把你的模型成绩换算成\textbf{效率}
+        $\eta=R^2/R^2_{\mathrm{ceil}}$。
+\end{enumerate}
+
+\begin{trap}
+\textbf{陷阱。}只报 $R^2$ 而不报效率，等于没有判断标准：
+一个 $R^2=0.69$ 的模型到底好不好，取决于天花板在哪里。
+\end{trap}
+
+\subsection{任务 (c)\quad 区域云水资源总量}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 按式~\eqref{eq:W} 计算 2019--2022 年\textbf{逐年}的区域云水资源总量，
+        以及 2023 年（留出年）的总量。
+  \item 给出\textbf{月气候态}（12 个月的平均总量）与\textbf{季节分配}；
+        指出总量最大的月份与最小的月份，并给出振幅（峰值/谷值）。
+  \item \textbf{年际变率}：给出训练期四年总量的相对极差。
+        用 2019--2022 的均值去外推 2023，会偏多少？这个偏差的\textbf{方向}能否从数据本身预判？
+  \item \textbf{权重结构}：给出每个气压层对总量的贡献份额，并说明
+        为什么 300\,hPa 层虽不进入积分，却是重要的\textbf{预测变量}。
+\end{enumerate}
+
+\subsection{任务 (d)\quad 模型正确性的验证（本题核心）}
+
+中心不要求你相信你的模型，中心要求你\textbf{证明}它。请设计并执行\textbf{至少四条
+相互独立的验证途径}，每条都给出：验证什么、用哪份数据、用什么指标、阈值是什么、
+结论是什么、若不通过如何解释。
+
+以下为\textbf{候选途径}（可自行增补，题目不强制选哪几条）：
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.20\textwidth}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\toprule
+途径 & 做法要点 & 能发现什么 \\
+\midrule
+时间外推 & 训练只用 2019 及更早，在\textbf{从未参与训练}的 2023 上评估 & 未来年份的外推能力 \\
+跨来源迁移 & 用仿真样本训练、在真实年份上评估 & 仿真与真实的分布/结构差异 \\
+不确定度校准 & 分割共形（2020 校准、2023 检验），报告实测覆盖率与名义水平的差 & 区间是否可信、能否用于决策 \\
+物理一致性 & 非负性、阈值单调性、热力学关系、超饱和样本 & 约束是否被模型学到 \\
+稳健性与敏感性 & 训练集构成、随机种子、块长、模型族、特征子集 & 结论是否依赖某个任意选择 \\
+基线对照 & 与气候平均、线性模型、树模型等简单基线比较 & 复杂模型是否真的带来增益 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 给出\textbf{验证清单表}（途径 / 数据 / 指标 / 阈值 / 结论 / 失败时的解释），
+        并逐条执行。
+  \item \textbf{总量层面的验证}：逐点 $R^2$ 好不好，与区域总量的误差是不是一回事？
+        请把逐点误差\textbf{按权重传播}到总量，给出总量的误差量级，并解释
+        为什么"模型准"未必等于"总量准"。
+  \item \textbf{审计中心的历史仿真产品}：检查 \texttt{simulation\_2015-2018.csv}
+        与真实观测的差异（边缘分布、时间自相关、物理一致性），给出它是否仍可信赖的结论；
+        若不可信，说明你会如何重建它。
+\end{enumerate}
+
+\begin{trap}
+\textbf{陷阱。}最容易被忽略的是\textbf{误差的相关性}：同一时刻 36 个格点的误差高度相关，
+同一场天气过程的误差更是持续数天，因此逐点误差不会在积分中被平均掉。
+只报告逐点 $R^2$ 而不报告总量误差的队伍，中心无法采信其总量结论。
+\end{trap}
+
+\subsection{任务 (e)\quad 预算配置：加站、加层，还是买仿真能力}
+
+中心的年度预算为 50\,000 成本单位，可用于：\textbf{加设观测站/观测层}，
+或\textbf{购买仿真与算力能力}（含重建历史仿真产品）。真实观测单价是仿真样本单价的 1.20 倍。
+
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{观测网的边际价值}：用\textbf{留一站}与\textbf{留一层}的方式，
+        量化每个站、每个层对区域总量估计的贡献；据此说明"再要一个观测，
+        应该加在哪里、哪一层"。
+  \item \textbf{真实 vs 仿真}：设计一个\textbf{固定训练规模}、只有组成不同的配比实验，
+        并以\textbf{区域总量的误差}（不是逐点 $R^2$）为判据，
+        测量真实数据相对仿真样本的溢价 $\delta$ 与臂间散布。
+  \item \textbf{定价规则}：设学习曲线 $R(n)\propto n^{-\alpha}$（$\alpha$ 见常数表），
+        推导匹配花费下的盈亏平衡成本比
+        $\rho^\star=\left(R_{\mathrm{sim}}/R_{\mathrm{real}}\right)^{1/\alpha}$，
+        用 (b) 的实测值算出 $\rho^\star$，并据此回答：在题设单价比下，
+        预算应该买真实观测还是买仿真能力？
+  \item \textbf{一条可执行的采购规则}（不超 150 字）：给出决策规则与阈值，
+        使得明年拿到新数据后能直接套用。
+\end{enumerate}
+
+\begin{trap}
+\textbf{陷阱。}配比实验若同时改变了训练规模，组成效应与样本量效应会被混在一起，
+结论不可用；此外，若溢价 $\delta$ 落在臂间散布之内，
+正确的结论是"来源没有可测效应"，而不是"真实数据溢价小所以应该买真实数据"。
+\end{trap}
+
+\subsection{任务 (f)\quad 资源调度建议与边界声明}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 依据 (c)(d) 的结果，给出该区域的\textbf{云水资源作业窗口建议}
+        （哪些月份、哪些不确定性条件下可行、哪些条件下应暂缓）。
+  \item 给出\textbf{稳健性说明}：在总量误差区间下，你的建议是否仍然成立？
+        如果不成立，写出"需要多少额外观测才能让建议稳健"的条件。
+  \item \textbf{边界声明}（不超 200 字）：明确写出你的结论\textbf{不能}支持哪些说法
+        （例如关于真实云水量的绝对值、关于未来的外推、关于单站点的代表性）。
+\end{enumerate}
+
+\section{交付要求}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{论文}（中文或英文，MCM 体例，$\le 25$ 页正文）：摘要、问题重述、
+        假设与说明、符号表、模型建立与求解、结果、验证、敏感性分析、优缺点与推广、
+        参考文献、附录。
+  \item \textbf{全部代码}，可从随附数据\textbf{一键复现}论文中的每一个数字。
+  \item \textbf{图表}（至少）：数据审计图、总量时间序列与季节气候态图、
+        误差随湿度/层次的分层图、验证途径汇总图（含量量误差）、配比曲线、
+        观测网边际价值图。
+  \item \textbf{验证清单表}（任务 (d) 要求）与\textbf{数字--代码位置对照表}。
+\end{enumerate}
+
+\section{评分要点}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.17\textwidth}p{0.08\textwidth}p{0.67\textwidth}@{}}
+\toprule
+维度 & 权重 & 关键判据 \\
+\midrule
+数据审计与质量控制 & 15\% & 识别填充值并说明其结构性；处理方案对总量的影响被量化 \\
+云水含量建模 & 15\% & 热力学一致性与物理约束被检查；可达上界自证；效率而非裸 $R^2$ \\
+总量计算 & 15\% & 式~\eqref{eq:W} 口径正确；季节与年际特征被解释；权重结构被说明 \\
+模型验证（核心） & 25\% & $\ge 4$ 条独立途径；清单表完整；\textbf{总量层面}误差被单独评估 \\
+预算配置 & 20\% & 观测网边际价值有量化；配比实验规模固定；$\rho^\star$ 推导与决策一致 \\
+调度建议与边界 & 10\% & 建议有不确定性条件；边界声明具体而非套话 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{一票否决项}：用随机切分造成的泄漏抬高留出年成绩；只报逐点 $R^2$ 而回避总量误差；
+在无散布支撑时断言"真实数据更好/更差"；把自定义指数当作真实云水量的绝对值来解读。
+
+\section{建议的建模路线（可自由替换）}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
+\toprule
+环节 & 建议 \\
+\midrule
+审计 & 填充值判定 $\to$ 标记 $\to$ 敏感性对比（保留/剔除） \\
+云水含量模型 & 标准化 + MLP 与梯度提升各一；输出头加非负约束；用效率评估 \\
+总量 & 按式~\eqref{eq:W} 逐时积分；年/季节累加；权重份额分解 \\
+验证 & 时间外推 + 跨来源 + 共形覆盖 + 物理一致性 + 稳健性 + 基线，六选四以上 \\
+预算 & 留一站/留一层 + 固定规模配比 + 匹配花费定价 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item NOAA/NCAR Reanalysis 1：
+        \url{https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html}
+  \item D.~Bolton, ``The computation of equivalent potential temperature,''
+        \emph{Monthly Weather Review}, 108:1046--1053, 1980.
+  \item Vovk, Gammerman \& Shafer, \emph{Algorithmic Learning in a Random World}, Springer, 2005.
+  \item Künsch, 1989, \emph{Ann. Statist.} 17(3):1217--1241.（时间依赖序列的块自助法）
+  \item Krause, Guestrin \& Gupta, \emph{IJCAI 2007}（匹配花费比较）.
+  \item Politis \& Romano, 1994, \emph{JASA} 89(428):1303--1313.（平稳 bootstrap）
+\end{enumerate}
+
+\appendix
+\section{已知缺陷与边界（中心随资料一并提供，请在自己的报告中核对）}
+
+\begin{enumerate}[label=(\alph*)]
+  \item 真实观测中存在\textbf{按 0 填充}的缺测记录（约占 8\%，见任务 (a)）。
+  \item 真实观测中存在 $\mathrm{RH}>100\%$ 的过饱和记录；这是物理上可能但需要解释的现象。
+  \item \texttt{cloud\_water\_index\_kgkg} 在约一半记录上严格为零，
+        这是云发生阈值的结果（$\mathrm{RH}$ 低于阈值即无云水），不是缺测。
+  \item 目标量是\textbf{模型定义量}（定义式公开），不是真实云水含量观测；
+        因此本题的全部结论是\textbf{方法学结论}，不构成对区域真实云水量的断言。
+  \item 留出年只有 2023 一年，迁移估计的方差未做多年重复。
+  \item 中心历史仿真产品采用"块重采样 $+$再接湿"，其保真度\textbf{未经独立核对}（任务 (d)）。
+\end{enumerate}
+
+\section*{数据来源与诚信声明}
+
+真实资料：NOAA/NCAR 再分析 1 的公开子集（OPeNDAP 取数，9 站 $\times$ 4 层 $\times$ 5 年、
+6 小时分辨率），逐请求记录了选择索引与耗时。仿真资料：中心历史仿真产品的输出。
+目标量：一个公开的、带解析噪声底的模型定义量。中心已完成一次完整作答，
+其数值锚点与验收区间保存在教师包中，并同时列出了本题\textbf{故意保留的缺陷}，
+以便你们对照自己的结论。
+
+\end{document}

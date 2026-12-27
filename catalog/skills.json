@@ -1,0 +1,203 @@
+{
+  "count": 12,
+  "skills": [
+    {
+      "name": "mcm-01-problem-analysis",
+      "title": "MCM-01-problem-analysis",
+      "description": "赛题解析与数学问题定义：任务拆解、变量/约束/目标、歧义假设预检，产出 problem_formulation.md 与 problem_spec.json。",
+      "path": "skills/MCM-01-problem-analysis/SKILL.md",
+      "files": 1,
+      "bytes": 2887,
+      "outputs": [
+        "problem_formulation.md",
+        "problem_spec.json",
+        "problem_spec.json",
+        "docs/standards/MCM_MATHEMATICAL_NOTATION_STANDARD.md"
+      ]
+    },
+    {
+      "name": "mcm-02-literature-research",
+      "title": "MCM-02-literature-research",
+      "description": "学术文献检索与核验：用 OpenAlex/Crossref/Semantic Scholar 检索、提取方法/数据/局限，产出带证据状态的 literature_review.md 与 references.bib。",
+      "path": "skills/MCM-02-literature-research/SKILL.md",
+      "files": 1,
+      "bytes": 2523,
+      "outputs": [
+        "problem_formulation.md",
+        "problem_spec.json",
+        "literature_review.md",
+        "literature_cards.json",
+        "research_gaps.md",
+        "docs/standards/MCM_PAPER_WRITING_STANDARD.md"
+      ]
+    },
+    {
+      "name": "mcm-03-mathematical-modeling",
+      "title": "MCM-03-mathematical-modeling",
+      "description": "从问题出发提出候选数学模型：假设、变量、方程、可识别性/可解性、方案对比与选择依据，产出 model_candidates.md/model_spec.json。",
+      "path": "skills/MCM-03-mathematical-modeling/SKILL.md",
+      "files": 1,
+      "bytes": 2944,
+      "outputs": [
+        "problem_spec.json",
+        "data_audit.json",
+        "literature_review.md",
+        "model_candidates.md",
+        "model_spec.json",
+        "model_spec.json"
+      ]
+    },
+    {
+      "name": "mcm-04-statistical-analysis",
+      "title": "MCM-04-statistical-analysis",
+      "description": "数据审计与统计分析：描述统计、缺失/异常/填充值、相关性/共线性、假设检验、回归诊断、Bootstrap/置信区间，产出 data_audit.json 与 stats_report.md。",
+      "path": "skills/MCM-04-statistical-analysis/SKILL.md",
+      "files": 1,
+      "bytes": 2670,
+      "outputs": [
+        "problem_spec.json",
+        "data_audit.json",
+        "data_audit.md",
+        "stats_report.md"
+      ]
+    },
+    {
+      "name": "mcm-05-machine-learning",
+      "title": "MCM-05-machine-learning",
+      "description": "机器学习建模与模型竞争：线性/树/集成/GP/MLP/时空/物理约束；先基线与简单模型，按数据与可解释性选择，禁止默认深度学习。",
+      "path": "skills/MCM-05-machine-learning/SKILL.md",
+      "files": 1,
+      "bytes": 3267,
+      "outputs": [
+        "model_candidates.md",
+        "model_spec.json",
+        "data_audit.md",
+        "split.json",
+        "ml/models_manifest.json",
+        "ml/metrics.csv",
+        "ml/learning_curve.csv",
+        "ml/feature_importance.csv"
+      ]
+    },
+    {
+      "name": "mcm-06-optimization",
+      "title": "MCM-06-optimization",
+      "description": "优化建模与求解：LP/MILP/非线性/多目标/鲁棒/随机/动态规划/网络/资源分配，含敏感性、对偶与最优性说明。",
+      "path": "skills/MCM-06-optimization/SKILL.md",
+      "files": 1,
+      "bytes": 2450,
+      "outputs": [
+        "problem_spec.json",
+        "optimization/model.md",
+        "optimization/config.json",
+        "optimization/results.json",
+        "optimization/sensitivity.csv",
+        "optimization/pareto.csv"
+      ]
+    },
+    {
+      "name": "mcm-07-model-validation",
+      "title": "MCM-07-model-validation",
+      "description": "模型可信性验证：时间/空间外推、交叉验证、独立数据、残差、敏感性、消融、不确定性量化、鲁棒性；给出带阈值的 PASS/FAIL 结论。",
+      "path": "skills/MCM-07-model-validation/SKILL.md",
+      "files": 1,
+      "bytes": 3219,
+      "outputs": [
+        "ml/metrics.csv",
+        "validation/validation_report.md",
+        "validation/verdicts.json",
+        "validation/bootstrap.csv",
+        "conformal.csv",
+        "residual_strata.csv",
+        "ablation.csv",
+        "sensitivity.csv"
+      ]
+    },
+    {
+      "name": "mcm-08-scientific-computing",
+      "title": "MCM-08-scientific-computing",
+      "description": "科研代码工程：模块化、类型标注、docstring、日志、配置、随机种子、并行、内存、可复现实验与运行清单。",
+      "path": "skills/MCM-08-scientific-computing/SKILL.md",
+      "files": 1,
+      "bytes": 2760,
+      "outputs": [
+        "model_spec.json",
+        "optimization/model.md",
+        "runs/<run_id>/manifest.json",
+        "metrics.json",
+        "README_REPRO.md",
+        "model_spec.json",
+        "README_REPRO.md"
+      ]
+    },
+    {
+      "name": "mcm-09-scientific-visualization",
+      "title": "MCM-09-scientific-visualization",
+      "description": "论文级科研绘图：统一字体/线宽/配色/灰度可辨，生成框架图、路线图、流程图、模型结构、分布/相关/拟合/残差/时序/空间/敏感性/不确定性/对比/消融图。",
+      "path": "skills/MCM-09-scientific-visualization/SKILL.md",
+      "files": 1,
+      "bytes": 3166,
+      "outputs": [
+        "model_spec.json",
+        "problem_spec.json",
+        "figures/manifest.json",
+        "figures/captions.md",
+        "scripts/09_figures.py"
+      ]
+    },
+    {
+      "name": "mcm-10-academic-writing",
+      "title": "MCM-10-academic-writing",
+      "description": "学术论文写作：按 MCM 结构组织摘要/引言/模型/验证/敏感性/结论，数字由 ledger 注入，论证严密，区分事实假设推论，合规披露 AI。",
+      "path": "skills/MCM-10-academic-writing/SKILL.md",
+      "files": 1,
+      "bytes": 3457,
+      "outputs": [
+        "problem_formulation.md",
+        "model_candidates.md",
+        "model_spec.json",
+        "validation/verdicts.json",
+        "paper/main.tex",
+        "paper/sections/*.tex",
+        "paper/numbers.json",
+        "paper/numbers.tex"
+      ]
+    },
+    {
+      "name": "mcm-11-model-selection",
+      "title": "MCM-11-model-selection",
+      "description": "独立模型选择与比较：先基线后复杂度，按理论合理性/数据适配/预测解释/可解释性/泛化/成本/稳定性/不确定性/可复现性综合评分，产出 selection_decision.md。",
+      "path": "skills/MCM-11-model-selection/SKILL.md",
+      "files": 1,
+      "bytes": 3122,
+      "outputs": [
+        "model_spec.json",
+        "ml/metrics.csv",
+        "validation/verdicts.json",
+        "model_competition.csv",
+        "selection_decision.md",
+        "selection_scores.json",
+        "model_competition.csv",
+        "selection_decision.md"
+      ]
+    },
+    {
+      "name": "mcm-12-paper-qa",
+      "title": "MCM-12-paper-qa",
+      "description": "论文最终质量控制：检查公式/符号/导数/代码公式一致/图表一致/数据来源/引用真实/结论支持/逻辑跳跃/过度声称/提交规范，产出 qa_report.json。",
+      "path": "skills/MCM-12-paper-qa/SKILL.md",
+      "files": 1,
+      "bytes": 3024,
+      "outputs": [
+        "problem_spec.json",
+        "model_spec.json",
+        "validation/verdicts.json",
+        "numbers.json",
+        "qa/qa_report.json",
+        "qa/fix_list.md",
+        "qa/submission_checklist.md",
+        "numbers.tex"
+      ]
+    }
+  ]
+}

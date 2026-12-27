@@ -1,0 +1,103 @@
+{
+  "generated_by": "07_figures.py",
+  "figures": [
+    {
+      "figure": "fig_data_overview",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig01_data_overview.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig01_data_overview.pdf"
+      ]
+    },
+    {
+      "figure": "fig_fidelity",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig02_simulator_fidelity.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig02_simulator_fidelity.pdf"
+      ]
+    },
+    {
+      "figure": "fig_acf",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig03_acf.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig03_acf.pdf"
+      ]
+    },
+    {
+      "figure": "fig_model_comparison",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig04_model_comparison.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig04_model_comparison.pdf"
+      ]
+    },
+    {
+      "figure": "fig_parity",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig05_parity_holdout.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig05_parity_holdout.pdf"
+      ]
+    },
+    {
+      "figure": "fig_residual_rh",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig06_residual_by_rh.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig06_residual_by_rh.pdf"
+      ]
+    },
+    {
+      "figure": "fig_conformal",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig07_conformal_coverage.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig07_conformal_coverage.pdf"
+      ]
+    },
+    {
+      "figure": "fig_totals",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig08_region_totals.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig08_region_totals.pdf"
+      ]
+    },
+    {
+      "figure": "fig_weights",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig09_layer_weight_maps.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig09_layer_weight_maps.pdf"
+      ]
+    },
+    {
+      "figure": "fig_mix",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig10_mix_curve.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig10_mix_curve.pdf"
+      ]
+    },
+    {
+      "figure": "fig_loo",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig11_loo_station.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig11_loo_station.pdf"
+      ]
+    },
+    {
+      "figure": "fig_framework",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig12_framework.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig12_framework.pdf"
+      ]
+    },
+    {
+      "figure": "fig_ablation",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig13_ablation.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig13_ablation.pdf"
+      ]
+    },
+    {
+      "figure": "fig_block_sensitivity",
+      "files": [
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig14_block_sensitivity.png",
+        "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/figures/fig14_block_sensitivity.pdf"
+      ]
+    }
+  ]
+}

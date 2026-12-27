@@ -1,0 +1,42 @@
+{
+  "E-2026-CWS_题面.pdf": {
+    "bytes": 265762,
+    "sha256": "f0cfa52656c63b403ba6fd3be7f13d387dc45988e636a174275ed091d68dbb4d"
+  },
+  "E-2026-CWS_题面.tex": {
+    "bytes": 20350,
+    "sha256": "300df4b7dddd2c77907ccff728fa2bc37cafa41abc04ee7073bc61c4ee8ee6f9"
+  },
+  "observations_2019-2022.csv": {
+    "bytes": 23520685,
+    "sha256": "d2cea8a9aa2efa6823138eaa050678a09537367f3f19bcb47ea1c22815ffef95"
+  },
+  "observations_2023.csv": {
+    "bytes": 5844441,
+    "sha256": "a3ab29532ab80d1ccf4dc2604dd13bf69147aa6bd914f9cfffaafb20b5431514"
+  },
+  "provenance.json": {
+    "bytes": 1637,
+    "sha256": "db24a62b140b42950a0ec6edf80046053ac3dac3704bc3f1bfc72e15a090c960"
+  },
+  "region_and_constants.csv": {
+    "bytes": 985,
+    "sha256": "324b7a75b43bd017a2eb94fb77ada0368725973a4aeb92a3f61fadfb457179d8"
+  },
+  "simulation_2015-2018.csv": {
+    "bytes": 27999666,
+    "sha256": "c3692f6f8d85f99c0ed49117f1ad6e3211f7cd4acd0ac1fa04e6c8c7316ab600"
+  },
+  "station_register.csv": {
+    "bytes": 932,
+    "sha256": "9fd637882e55524df661d00d862d3ce5557c46e7cdf094dd1de460970354b9d6"
+  },
+  "target_definition.md": {
+    "bytes": 6924,
+    "sha256": "155858d28b57ff3d22675738dad049049a56ecbf3fffdb88f6409f74d246098c"
+  },
+  "数据说明.md": {
+    "bytes": 5035,
+    "sha256": "beb34a646a8f54998484c89796e171cffbea98168267ad41ee4e83675f6d33f5"
+  }
+}

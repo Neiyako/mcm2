@@ -1,0 +1,202 @@
+{
+  "count": 10,
+  "server": "mcm2",
+  "tools": [
+    {
+      "name": "mcm2_info",
+      "description": "Show MCM 2.0 version, knowledge-base counts, skills and MCP tool list.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_kb_search",
+      "description": "Search the MCM 2.0 knowledge base (models, algorithms, papers, failures, datasets).",
+      "input_schema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "limit": {
+            "default": 5,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_skills_catalog",
+      "description": "List the 12 MCM 2.0 skills with descriptions and paths.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_audit_csv",
+      "description": "Audit a CSV/TSV/Parquet file: shape, missingness, duplicates, ranges and constant columns.",
+      "input_schema": {
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "max_rows": {
+            "default": 200000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_workflow_plan",
+      "description": "Return the multi-agent workflow DAG (roles, tasks, topological order, parallel layers).",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_fit_regression",
+      "description": "Fit a regression model (mean/ols/ridge/lasso/lightgbm/random_forest) on a CSV with a chronological split.",
+      "input_schema": {
+        "properties": {
+          "csv_path": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "model": {
+            "default": "ridge",
+            "type": "string"
+          },
+          "test_fraction": {
+            "default": 0.2,
+            "type": "number"
+          },
+          "max_rows": {
+            "default": 200000,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "csv_path",
+          "target",
+          "features"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_conformal",
+      "description": "Compute split conformal intervals from calibration/test arrays and report coverage/width.",
+      "input_schema": {
+        "properties": {
+          "y_cal": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "pred_cal": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "pred_test": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "y_test": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "alpha": {
+            "default": 0.1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "y_cal",
+          "pred_cal",
+          "pred_test",
+          "y_test"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_paper_audit",
+      "description": "Static audit of a LaTeX paper: placeholders, figure paths, citations, number macros.",
+      "input_schema": {
+        "properties": {
+          "tex_path": {
+            "type": "string"
+          },
+          "ledger_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "bib_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "tex_path"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_plot_templates",
+      "description": "List available MCM 2.0 plotting template functions.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      }
+    },
+    {
+      "name": "mcm2_environment",
+      "description": "Show runtime environment snapshot (Python, packages, git commit).",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      }
+    }
+  ]
+}

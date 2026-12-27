@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "paper_pdf_sha256": "30e46e849a05726b8e86105a73a97b688908a4e98fa728837550265b79ab6be0",
+  "tex_audit": {
+    "file": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/paper/main.tex",
+    "status": "CONDITIONAL_PASS",
+    "findings": [
+      {
+        "level": "warn",
+        "code": "missing_section_word",
+        "detail": "no occurrence of 'Introduction'"
+      }
+    ],
+    "n_citations": 13,
+    "n_macros": 117
+  },
+  "verdict_counts": {
+    "PASS": 5,
+    "CONDITIONAL_PASS": 3,
+    "NOT_RUN": 2
+  },
+  "findings": [
+    {
+      "check": "exists:data_audit",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/data_audit.json",
+      "bytes": 23124
+    },
+    {
+      "check": "exists:fidelity",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/fidelity_by_variable.csv",
+      "bytes": 1315
+    },
+    {
+      "check": "exists:simulator_audit",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/simulator_audit.json",
+      "bytes": 13158
+    },
+    {
+      "check": "exists:model_competition",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/model_competition.csv",
+      "bytes": 6819
+    },
+    {
+      "check": "exists:bootstrap_ci",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/bootstrap_ci.json",
+      "bytes": 604
+    },
+    {
+      "check": "exists:region_totals",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/region_totals.json",
+      "bytes": 1180
+    },
+    {
+      "check": "exists:budget_decision",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/budget_decision.json",
+      "bytes": 3217
+    },
+    {
+      "check": "exists:mix_arms",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/mix_arms.csv",
+      "bytes": 1036
+    },
+    {
+      "check": "exists:nonneg",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/outputs/nonneg_constraint.json",
+      "bytes": 2638
+    },
+    {
+      "check": "exists:verdicts",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/validation/verdicts.json",
+      "bytes": 2261
+    },
+    {
+      "check": "exists:total_error",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/validation/total_error.json",
+      "bytes": 344
+    },
+    {
+      "check": "exists:conformal",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/validation/conformal.csv",
+      "bytes": 957
+    },
+    {
+      "check": "exists:paper_tex",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/paper/main.tex",
+      "bytes": 26813
+    },
+    {
+      "check": "exists:paper_pdf",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/paper/main.pdf",
+      "bytes": 1237895
+    },
+    {
+      "check": "exists:paper_bib",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/paper/references.bib",
+      "bytes": 4325
+    },
+    {
+      "check": "exists:paper_numbers",
+      "level": "pass",
+      "detail": "/home/ayaka/projects/mcm-2.0/stress/E-2026-CWS/paper/numbers.tex",
+      "bytes": 8879
+    },
+    {
+      "check": "tex_audit_status",
+      "level": "pass",
+      "detail": "CONDITIONAL_PASS",
+      "n_citations": 13,
+      "n_macros": 117
+    },
+    {
+      "check": "holdout_r2_matches",
+      "level": "pass",
+      "detail": "0.6883032480169942 vs 0.6883032480169942"
+    },
+    {
+      "check": "delta_matches",
+      "level": "pass",
+      "detail": "0.0026984391507572634 vs 0.0026984391507572634"
+    },
+    {
+      "check": "total_rmse_matches",
+      "level": "pass",
+      "detail": "48.220483582270276 vs 48.220483582270276"
+    },
+    {
+      "check": "rho_star_matches",
+      "level": "pass",
+      "detail": "1.0054188018845691 vs 1.0054188018845691"
+    },
+    {
+      "check": "validation_verdicts",
+      "level": "pass",
+      "detail": "{\"PASS\": 5, \"CONDITIONAL_PASS\": 3, \"NOT_RUN\": 2}"
+    },
+    {
+      "check": "figures_exist",
+      "level": "pass",
+      "detail": "14 figures, missing=[]"
+    }
+  ],
+  "not_run": [
+    "E2E UI",
+    "pytest quality gates (user runs)",
+    "multi-year holdout",
+    "variogram on 3x3 grid"
+  ]
+}

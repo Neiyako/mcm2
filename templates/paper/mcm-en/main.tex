@@ -1,0 +1,67 @@
+% MCM 2.0 English MCM/ICM paper template. Compile: xelatex main.tex (twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true}
+\captionsetup{font=small,labelfont=bf}
+\input{numbers.tex}
+
+\title{\textbf{Title: State the problem, method, and main result}\\[4pt]
+\large A concise subtitle}
+\author{Team Control Number: XXXXXXX\\ \small Problem Chosen: A/B/C/D/E/F}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Write the summary in four moves: (1) problem and why it matters; (2) model and method;
+(3) the key quantitative result (use macros, e.g.\ $\rTwo=\holdRsq$); (4) the recommendation and its limitation.
+Do not cite or use undefined symbols here.
+\end{abstract}
+
+\section{Introduction}
+Background, problem statement, gap, and contributions. Cite real references only.
+
+\section{Problem Restatement}
+Restate each sub-problem in mathematical language; define inputs, outputs, and evaluation criteria.
+
+\section{Assumptions and Notations}
+List assumptions with justification and a notation table. State units and any convention explicitly.
+
+\section{Data Description and Preprocessing}
+Describe data sources, audit findings (missing values, outliers, physical checks), and handling.
+
+\section{Model Development}
+For each model answer: why this model, assumptions, equations, parameters, identifiability, solution, and failure modes.
+
+\section{Model Solution and Results}
+Report results for every sub-problem; reference tables and figures in order.
+
+\section{Model Validation}
+Present independent checks: temporal/spatial holdout, baselines, residuals, bootstrap, conformal intervals, ablation, sensitivity.
+Give thresholds and a verdict (PASS / CONDITIONAL\_PASS / FAIL / NOT\_RUN) for each check.
+
+\section{Sensitivity Analysis}
+Vary key parameters/assumptions; report effect sizes and stability.
+
+\section{Strengths and Weaknesses}
+Strengths, weaknesses, and boundary conditions; no overclaiming.
+
+\section{Conclusions}
+Answer the original questions; state limitations and generalisation.
+
+\begin{thebibliography}{9}
+\bibitem{example} Author. Title. \emph{Journal}, Year. DOI/URL.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility and Number Traceability}
+List code/data locations, random seeds, and a number-to-source table.
+
+\end{document}
