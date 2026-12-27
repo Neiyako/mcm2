@@ -21,10 +21,12 @@
 | 论文 QA | `10_qa.py` | PASS（tex audit CONDITIONAL_PASS，无 fail） | `qa/qa_report.json` |
 | 旧技能退役 | `scripts/retire_old_skills.py` | 删 45 目录/2520 文件；注册 311→305 | `docs/MIGRATION_AND_RETIREMENT.md` |
 | 新技能加载 | `openclaw skills list` | 12 条 `✓ ready` | 命令输出 |
+| MCP 服务器 | `python scripts/mcp_smoke.py` | 10 工具，3 次工具调用通过 | 命令输出 |
+| 健康检查 | `python scripts/healthcheck.py` | status PASS（9 项） | 命令输出 |
 
 ## 2. 未运行：pytest 测试套件（由用户执行）
 
-测试文件（3 个，约 20 个测试函数）：
+测试文件（4 个，约 23 个测试函数）：
 
 ```bash
 cd /home/ayaka/projects/mcm-2.0
@@ -35,6 +37,7 @@ cd /home/ayaka/projects/mcm-2.0
 - `tests/test_core_modules.py`：数据审计/填充值判据/热力学一致性/块 bootstrap 索引/统计区间/NumberLedger/tex audit。
 - `tests/test_models_validation.py`：模型指标、均值基线 vs Ridge、时间折叠、blocked CV、split conformal 覆盖、分组共形、残差分层、三态判定。
 - `tests/test_optimization_algorithms_workflow.py`：LP、背包 DP、分配、Pareto、GA、数值积分/微分/MC、集合覆盖、熵权/TOPSIS/AHP、排队、马尔可夫稳态、DAG。
+- `tests/test_mcp.py`：MCP 工具数量/名称、路径白名单拦截、catalog 与 skills 一致性。
 
 **状态：NOT_RUN（AI 未运行，由用户执行）。** 不声称测试通过。
 

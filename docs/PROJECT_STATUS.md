@@ -1,6 +1,7 @@
 # MCM 2.0 项目状态
 
 > 更新：2026-12-27 · 分支 `feat/mcm2-rebuild`（tag `v2.0.0-rc1` 指向 `1496107`；基线 `main` b70795c）
+> 发布：https://github.com/Neiyako/mcm2 （`main` 合并提交 `63cdc5a`，tag `v2.0.0`；分支 `feat/mcm2-rebuild` 已推送）
 
 ## 阶段完成度
 
