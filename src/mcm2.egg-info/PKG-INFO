@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: mcm2
+Version: 2.0.0
+Summary: MCM 2.0 mathematical-modeling research infrastructure: data audit, model competition, validation, plotting, reproducibility.
+Requires-Python: >=3.11

@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-27T21:50:00+08:00",
+  "archives": [
+    {
+      "name": "cwsim_mcm_20261109.tar",
+      "cloud_file": "file-b79ed85d12b54007",
+      "sha256": "264600c82816964ee1cde415d23a838be8b4737c322a103cdc9987993de45b58",
+      "bytes": 146329600,
+      "extracted_files": 155
+    },
+    {
+      "name": "MCMtools.tar",
+      "cloud_file": "file-639af2323e864269",
+      "sha256": "661c3c188f2b0b775c5faf3df24684c4d3fd04da0e8e0368f6d4b5aede4bc9ee",
+      "bytes": 60416000,
+      "extracted_files": 1716
+    }
+  ],
+  "extracted_file_count": 1871,
+  "extracted_bytes": 202144191,
+  "old_skills": {
+    "root": "/home/ayaka/.ayaka/skills-library/agent-skills",
+    "names": [
+      "1start-mathmodel",
+      "2analysis-modeling",
+      "3coding-visual",
+      "4drawio",
+      "5writing",
+      "6verity",
+      "_references",
+      "doctor",
+      "mathmodel-figure-templates"
+    ],
+    "total_files": 418,
+    "total_bytes": 12113947
+  },
+  "mcmtools": {
+    "python_files": 62,
+    "python_lines": 20628,
+    "tests": 23,
+    "templates_total": 101,
+    "templates": {
+      "code": 16,
+      "figures": 38,
+      "models": 17,
+      "tables": 13,
+      "experiments": 9,
+      "paper": 8
+    }
+  },
+  "cwsim": {
+    "files": 155,
+    "bytes": 146005813,
+    "region_delivered": [
+      "observations_2019-2022.csv",
+      "observations_2023.csv",
+      "simulation_2015-2018.csv",
+      "station_register.csv",
+      "region_and_constants.csv",
+      "target_definition.md",
+      "数据说明.md",
+      "provenance.json"
+    ],
+    "old_paper": "paper/mcm_paper_zh.tex (稀疏观测版，非区域版)"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "gpu": "none",
+    "cpu_cores": 4,
+    "mem_gb": 13
+  }
+}

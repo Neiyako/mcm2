@@ -10,3 +10,14 @@ stress/E-2026-CWS/outputs/
 *.sqlite
 *.db
 !knowledge/mcm_knowledge.db
+history/legacy-skills-*.tar.gz
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+stress/E-2026-CWS/paper/page-*.png
+stress/E-2026-CWS/outputs/runs/
+stress/E-2026-CWS/outputs/*.parquet

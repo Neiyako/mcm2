@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-11-09T10:12:10+00:00",
+  "source": "NCEP/NCAR Reanalysis 1 pressure-level subset, NOAA PSL THREDDS (https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis/pressure)",
+  "selection": {
+    "latitudes": [
+      27.5,
+      30.0,
+      32.5
+    ],
+    "longitudes": [
+      87.5,
+      90.0,
+      92.5
+    ],
+    "levels_hpa": [
+      600,
+      500,
+      400,
+      300
+    ],
+    "temporal_resolution": "6 hourly",
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "transformations": [
+    "column renaming to domain names with units",
+    "lat/lon -> station_id (S01..S09), see station_register.csv",
+    "values rounded to instrument reporting precision",
+    "obs_id renumbered from 1 within each delivered table"
+  ],
+  "files": {
+    "observations_2019-2022.csv": {
+      "bytes": 23520685,
+      "sha256": "d2cea8a9aa2efa6823138eaa050678a09537367f3f19bcb47ea1c22815ffef95",
+      "rows": 210384
+    },
+    "observations_2023.csv": {
+      "bytes": 5844441,
+      "sha256": "a3ab29532ab80d1ccf4dc2604dd13bf69147aa6bd914f9cfffaafb20b5431514",
+      "rows": 52560
+    },
+    "region_and_constants.csv": {
+      "bytes": 985,
+      "sha256": "324b7a75b43bd017a2eb94fb77ada0368725973a4aeb92a3f61fadfb457179d8",
+      "rows": 18
+    },
+    "simulation_2015-2018.csv": {
+      "bytes": 27999666,
+      "sha256": "c3692f6f8d85f99c0ed49117f1ad6e3211f7cd4acd0ac1fa04e6c8c7316ab600",
+      "rows": 210384
+    },
+    "station_register.csv": {
+      "bytes": 932,
+      "sha256": "9fd637882e55524df661d00d862d3ce5557c46e7cdf094dd1de460970354b9d6",
+      "rows": 9
+    }
+  }
+}

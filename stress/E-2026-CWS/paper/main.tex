@@ -1,0 +1,414 @@
+% E-2026-CWS stress-test paper (MCM-style, Chinese). Build:
+%   xelatex main && bibtex main && xelatex main && xelatex main
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\graphicspath{{../figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\input{numbers.tex}
+
+\title{\bfseries 区域云水资源总量的估计、可信性验证与观测网配置\\[4pt]
+\large ——基于 MCM 2.0 科研工作流的一次完整复现}
+\author{Ayaka（OpenSci / garbage-king）\\ \small MCM 2.0 第一号压力测试：E-2026-CWS}
+\date{2026 年 12 月 27 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+本文按 MCM 2.0 工作流重新完成了 E-2026-CWS 区域云水资源训练题：从原始观测与历史仿真产品出发，
+独立完成数据审计、可达上界推导、模型竞争、独立验证、区域积分、观测网价值评估与预算配置。
+主要结果：真实表存在 \fillRealPct\% 的零填充缺测（$q=\mathrm{RH}=0$ 而气温正常），
+历史仿真产品在边缘分布上基本接近（KS 最大 \ksRh），但时间记忆被明显压低
+（$T$ 的 lag-8 自相关 \acfTRealEight{} vs \acfTSimEight）；其填充率（\fillSimPct\%）也显著低于真实表。
+在严格时间切分下，MLP 在 2023 留出年取得 $R^2=\holdRsq$，与题目给定上界 \ceilingProvided{} 的效率为
+$\eta=\effEta$（95\% 块 bootstrap 区间 $[\etaLow,\etaHigh]$），与自算的严格贝叶斯上界 \ceilingStrict{} 的效率为 \strictEta。
+然而逐点精度并未自动转化为总量精度：把逐点预测按静力权重积分后，年总量相对偏差为 \annualBiasPct\%，
+但逐时总量的相对 RMSE 仍达 \totalRelRmsePct\%。split conformal 在 2023 上的覆盖率为 \conformalCoverage
+（名义 0.90），按 RH 分组共形后提升到 \groupCoverage。
+固定训练规模的配比实验显示真实数据溢价 $\delta=\deltaMix$ 小于臂间散布 \spreadMix（无可测来源效应），
+盈亏平衡成本比 $\rho^\star=\rhoStar$ 低于题设单价 \priceRatio，因此建议购买仿真能力、保留真实观测用于验证与共形校准。
+本文同时给出完整代码、数字宏与复现清单；所有未执行项（空间变差函数、多年留出）显式记为 NOT\_RUN。
+
+\vspace{4pt}
+\noindent\textbf{关键词：} 云水资源；数据审计；可达上界；模型竞争；共形预测；块自助法；预算配置
+\end{abstract}
+
+\section{引言}
+区域云水资源总量是面积分量，而观测是稀疏点。把一个站点的云水指数外推为区域积分，
+误差会在“数据—模型—积分—决策”链条上传播。E-2026-CWS 要求同时回答三个问题：
+历史仿真产品是否可信、代理模型离理论极限多远、预算应买真实观测还是仿真能力。
+本题的价值不仅在于给出一个数字，更在于为每个数字提供可核验的证据。
+
+本文不引用历史答案作为结论，而是用 MCM 2.0 工具链重新运行全部实验。第 2 节重述问题与符号；
+第 3 节审计数据；第 4 节审计并重建仿真器；第 5 节给出模型竞争与选择；
+第 6 节做独立验证；第 7--8 节计算区域总量、观测网边际价值与预算配置；第 9 节讨论新旧差异与边界。
+研究流程见图~\ref{fig:framework}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig12_framework.pdf}
+\caption{MCM 2.0 工作流在 E-2026-CWS 上的执行路径。\label{fig:framework}}
+\end{figure}
+
+\section{问题重述、假设与符号}
+\subsection{问题重述}
+给定 2019--2022 年 9 站 $\times$ 4 层 $\times$ 6 小时的真实观测、2023 年留出观测，
+以及 2015--2018 年的历史仿真产品。需要：
+(a) 审计数据质量并量化处理影响；
+(b) 由状态变量 $(T,q,\mathrm{RH},u,v,w)$ 建立云水指数 $q_c$ 的估计模型，说明热力学共线性、物理一致性与可达上界；
+(c) 按三层静力厚度计算区域云水资源总量 $W(t)$ 并分析季节与年际变率；
+(d) 设计至少四条独立验证途径，检查历史仿真产品；
+(e) 评估观测网边际价值并设计固定规模的配比实验，推导定价规则；
+(f) 给出资源调度建议与边界声明。
+
+\subsection{假设}
+\begin{enumerate}
+  \item 数据中的 $q_c$ 是题目公开定义的目标量，不是直接观测；本文不对真实云水含量作物理推断。
+  \item 目标量定义式中的压力约定为 $p=10^4 L$（$L$ 为 hPa），与物理压力 $100L$ 相差 100 倍；题面说明该约定在实验内部自洽，本文遵循之，并在符号表中显式声明。
+  \item 零填充缺测（$q=0$ 且 $\mathrm{RH}=0$ 且 $180<T<340$ K）是上游填充值，非真实大气状态；建模时剔除，但保留对直接总量影响的量化。
+  \item 时间外推比随机插值更接近实际使用场景，故训练、验证、测试严格按时间切分；2022 年留作缓冲不参与训练。
+  \item 留出年仅 2023 一年；模型效率的抽样不确定性由时间块 bootstrap 给出，而非把格点当独立样本。
+\end{enumerate}
+
+\subsection{符号}
+\begin{table}[H]
+\centering\small
+\caption{主要符号与单位}
+\begin{tabular}{@{}lll@{}}
+\toprule
+符号 & 含义 & 单位 \\
+\midrule
+$T$ & 气温 & K \\
+$q$ & 比湿 & kg\,kg$^{-1}$ \\
+$\mathrm{RH}$ & 相对湿度 & \% \\
+$u,v,w$ & 纬向风、经向风、垂直速度（$\omega$） & m\,s$^{-1}$, m\,s$^{-1}$, Pa\,s$^{-1}$ \\
+$q_c$ & 云水指数（目标量） & kg\,kg$^{-1}$ \\
+$q_s(T,L)$ & 饱和混合比（题面压力约定 $p=10^4 L$） & kg\,kg$^{-1}$ \\
+$C$ & 云发生函数 $\operatorname{clip}((\mathrm{RH}-55)/45,0,1)$ & -- \\
+$\mu(X)$ & 条件均值 $\kappa C q_s$，$\kappa=0.0012$ & kg\,kg$^{-1}$ \\
+$\sigma$ & 对数噪声标准差，0.55 & -- \\
+$W(t)$ & 区域云水资源总量（每 6 小时） & m$^3$ \\
+$A_{ij}$ & 格点面积 $\Delta\varphi\Delta\lambda R_\oplus^2\cos\varphi$ & m$^2$ \\
+$\Delta z_k$ & 第 $k$ 层静力厚度 & m \\
+$\rho_k$ & 层空气密度 $p_k/(R_dT_k)$ & kg\,m$^{-3}$ \\
+$\eta$ & 可达上界效率 $R^2/R^2_{\mathrm{ceil}}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{数据审计与质量控制}
+\subsection{规模、缺测与填充值}
+真实表 \auditRealRows{} 行，留出表 \auditHoldRows{} 行，仿真表 \auditSimRows{} 行；列结构一致。
+真实表中 $q=0$ 与 $\mathrm{RH}=0$ 同时出现且气温正常的记录为 \fillRealPct\%（留出年 \fillHoldPct\%，仿真表 \fillSimPct\%），
+且 $q_c$ 在这些行上均为 0。缺测分布高度不均：S04 有 \fillSFourCount{} 条，S01 仅 \fillSOneCount{} 条，
+说明缺测与站点/层/季节相关，不是随机缺失。其余异常包括 \rhGtHundredPct\% 的过饱和记录（最大 115.38\%）与 \qcZeroRealPct\% 的零云水指数；
+后者主要是云发生阈值造成的真实零，不是缺测（图~\ref{fig:audit}）。
+
+热力学一致性检查（非填充行）显示：用物理压力 $p=100L$ 与 Bolton 饱和水汽压公式复算的 RH 与数据 RH 的平均绝对误差仅 \thermoMae\%，
+无一行超过 1\% 容差；过饱和记录 \supersatReal{} 条。这确认了 $q$、$T$、$\mathrm{RH}$ 满足状态方程，也说明
+\textbf{RH 不是独立特征}：它与 $T,q,p$ 结构共线，不能在与 $T,q,p$ 同时入模时被当作独立信息源。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig01_data_overview.pdf}
+\caption{三张表的零填充缺测比例与零云水指数比例。\label{fig:audit}}
+\end{figure}
+
+\subsection{处理策略及其影响}
+本文在建模与统计中剔除零填充行；由于这些行的 $q_c$ 本身为 0，\textbf{直接求和得到的总量在保留/置零两种处理下完全相同}。
+处理的影响主要体现在模型与抽样分布：若保留，模型会学到“极干且无云”的伪捷径，且在真实缺测区段产生偏差。
+因此本文同时报告“直接总量不变”和“模型估计受影响”两个事实，而不笼统声称剔除会改变总和。
+
+\section{历史仿真产品审计}
+\subsection{分布、时间记忆与物理一致性}
+对六个变量比较真实池（2019--2022，非填充行）与仿真池（2015--2018）：
+KS 统计量、归一化 Wasserstein 距离 $W/\sigma_{\mathrm{real}}$~\cite{villani2009} 与 lag 1--8 自相关（图~\ref{fig:fidelity}--\ref{fig:acf}）。
+审计阈值在查看结果前固定为 KS$\le 0.05$、$W/\sigma\le 0.10$、ACF 最大绝对差$\le 0.15$。
+
+仿真器的\textbf{边缘分布}基本通过：$T$ 的 KS 为 \ksT、$q$ 为 \ksQ、$\mathrm{RH}$ 为 \ksRh（略高于 0.05）、$u,v,w$ 为 \ksU,\ksV,\ksW；
+$W/\sigma$ 全部低于 0.10。但\textbf{时间记忆被系统性压低}：$T$ 的 lag-8 自相关真实为 \acfTRealEight、仿真仅 \acfTSimEight（差 0.223），
+RH 的 lag-8 为 \acfRhRealEight{} vs \acfRhSimEight（差 0.166），$w$ 为 \acfWRealEight{} vs \acfWSimEight。
+物理一致性方面，仿真池无过饱和（RH$\le$100），$q\le q_s$；但仍有 5559 条（2.76\%）略高于 $0.995q_s$ 的次饱和上限，
+且其填充率（\fillSimPct\%）明显低于真实表（\fillRealPct\%）。这些是历史仿真器未声明的边界。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig02_simulator_fidelity.pdf}
+\caption{历史仿真产品的边缘分布保真度。\label{fig:fidelity}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig03_acf.pdf}
+\caption{真实与仿真的时间自相关对比。\label{fig:acf}}
+\end{figure}
+
+\subsection{判定与重建}
+综合三态判定：\texttt{air\_temp\_K} 与 \texttt{rel\_humidity\_pct} 为 CONDITIONAL\_PASS（分布或时间记忆不达标），其余变量 PASS。
+结论是：历史产品“边缘可用、时间记忆不可信”，可用于一般性对照，但不能作为时间外推模型的唯一训练来源。
+我们按题面规格（块长 32、按月分层、cross-fade 4、抖动 0.01、再接湿）独立重建了一个仿真器并与随附产品对拍：
+$T$ 的 KS 为 \rebuildKt，说明块重采样骨架可复现；RH 差异较大（均值 47.2 vs 53.3），源于随机流顺序与块边界处理，
+且本文保留该差异而不掩盖。若要重建生产级仿真器，应固定 NumPy 版本与逐变量 RNG 顺序，并显式做物理次饱和与填充率校准。
+
+\section{模型建立与竞争}
+\subsection{可达上界与效率}
+由题面定义，$Y=\mu(X)\exp(\sigma z-\sigma^2/2)$，且噪声因子与状态独立、均值为 1，因此
+\begin{equation}
+R^2_{\mathrm{ceil}}=1-\frac{\operatorname{Var}(Y-\mu(X))}{\operatorname{Var}(Y)}.
+\label{eq:ceiling}
+\end{equation}
+在 2023 留出年、非填充行上，按严格条件均值 $\mu$ 自算得 \ceilingStrict；
+若按题目常数口径（把 $z=0$ 代入带 $e^{-\sigma^2/2}$ 的式子），得到 \ceilingCalibrated，与题面给出的 \ceilingProvided{} 一致。
+两者的差异来自乘性噪声的均值修正项（$e^{-\sigma^2/2}\approx 0.860$），这解释了为什么“严格上界”比给定常数略高。
+因此本文同时报告两种效率：相对题面常数的 $\eta=\effEta$，相对严格上界的 \strictEta；前者超过 1 是常数口径与有限样本共同造成的，不应被解释为超越贝叶斯极限。
+
+\subsection{特征集与候选模型}
+构造三个特征集：`state6`（$T,q,\mathrm{RH},u,v,w$，题面列出）、`thermo6`（去掉 RH，加入气压层，避免热力学共线性）、
+`state7`（`state6` + 气压层）。候选模型按复杂度递增：
+均值基线、OLS/Ridge/Lasso~\cite{tibshirani1996}、Random Forest~\cite{breiman2001}、LightGBM、XGBoost~\cite{chen2016}、MLP。
+因目标量级约 $10^{-8}$，线性/MLP/树模型的训练目标统一乘以 $10^8$ 做数值缩放，预测后再还原；否则 Lasso/MLP/XGBoost 会因梯度过小而退化为均值。
+
+时间切分固定为：训练 = 仿真 2015--2018 + 真实 2019；验证 = 2020（选模与共形校准）；测试 = 2021；留出 = 2023。
+2022 不参与训练，避免任何未来信息进入。表~\ref{tab:models} 与图~\ref{fig:modelcomp}--\ref{fig:parity} 给出结果。
+
+\begin{table}[H]
+\centering\small
+\caption{验证集选择与留出年（2023）结果（按验证 RMSE 排序）}
+\label{tab:models}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+模型 & 特征集 & 验证 $R^2$ & 留出 $R^2$ & 留出负预测率 & 拟合时间 \\
+\midrule
+MLP & state7 & \valRsq & \holdRsq & \holdNegPct\% & \mlpFitSeconds\,s \\
+XGBoost & state7 & -- & \xgbHoldRsq & \xgbNegPct\% & -- \\
+LightGBM & state6 & -- & \lgbmHoldRsq & -- & -- \\
+Random Forest & state7 & -- & \rfHoldRsq & 0\% & -- \\
+OLS & state7 & -- & \olsHoldRsq & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig04_model_comparison.pdf}
+\caption{模型竞争的留出年 $R^2$ 与可达上界。\label{fig:modelcomp}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig05_parity_holdout.pdf}
+\caption{选定模型在 2023 留出年的预测—观测对照（截取至 99.5\% 分位）。\label{fig:parity}}
+\end{figure}
+
+选定模型为 MLP（`state7`）：验证 $R^2=\valRsq$、留出 $R^2=\holdRsq$、RMSE \holdRmse、MAE \holdMae、偏差 \holdBias、
+Pearson $r=\holdPearson$。它同时优于线性模型（\olsHoldRsq）与树集成（LightGBM \lgbmHoldRsq、XGBoost \xgbHoldRsq），
+且其留出 $R^2$ 恰在严格上界 \ceilingStrict{} 之下（效率 \strictEta）。需要强调：MLP 的线性输出头产生 \holdNegPct\% 的负预测，
+违反 $q_c\ge0$；这不是可以忽略的小问题，下一节专门量化约束代价。
+
+\section{独立验证}
+\subsection{时间块自助法与误差分层}
+把每个 6 小时时次的 36 条记录视为一个块、每次重采样 12 个连续时次（3 天）~\cite{kunsch1989,politis1994,efron1993}：
+留出 $R^2$ 的 95\% 区间为 $[\rsqCiLow,\rsqCiHigh]$，$\eta$ 的区间为 $[\etaLow,\etaHigh]$。
+块长从 6 变到 48 时，$R^2$ 标准误从 \blockSeHigh{} 降到 \blockSeLow（图~\ref{fig:block}），
+说明时间块重采样是必要的；若把格点当独立样本，区间会被严重压窄。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig14_block_sensitivity.pdf}
+\caption{块 bootstrap 的块长对留出 $R^2$ 标准误的影响。\label{fig:block}}
+\end{figure}
+
+按 RH 分层（图~\ref{fig:resid}）显示误差高度集中：$[0,30)$ 的 MAE 仅 \lowRhMae，
+最大 MAE 出现在 \maxResidMaeStrat{} 区间（\maxResidMae）。这符合乘性噪声 + 阈值非线性的机理：
+$C=0$ 时噪声被压到 0，而 $C$ 在 0--1 过渡区时误差最大。按气压层看，600 hPa 的 MAE 最大、300 hPa 最小，
+说明低层云水指数同时承担更大的量级与更难的过渡区判别。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig06_residual_by_rh.pdf}
+\caption{留出年按相对湿度分层的 MAE。\label{fig:resid}}
+\end{figure}
+
+\subsection{不确定性与共形预测}
+用 2020 年真实数据做校准、2023 年做检验的 split conformal~\cite{vovk2005}（$\alpha=0.10$）：全局覆盖率 \conformalCoverage，
+平均宽度 \conformalWidth；覆盖率略低于名义 0.90，反映残差在 RH 上非齐次与 2020→2023 的分布漂移。
+按 RH 分层做 Mondrian/分组共形后，覆盖率升到 \groupCoverage，平均宽度降到 \groupWidth（图~\ref{fig:conformal}）。
+这说明分组共形是有效的修正，但代价是每组需足够校准样本；对极小 RH 组，区间宽度接近 0 是因为该组目标几乎为 0，而不是模型“完美”。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig07_conformal_coverage.pdf}
+\caption{全局与分组共形在 2023 年的实测覆盖率。\label{fig:conformal}}
+\end{figure}
+
+\subsection{物理一致性与非负约束的代价}
+线性 MLP 的负预测率为 \holdNegPct\%。我们用相同架构、数据、种子与训练预算比较两种输出头：
+线性头留出 $R^2=\linearHeadRsq$、负预测率 \linearHeadNegPct\%；
+softplus 头留出 $R^2=\softplusRsq$、负预测率 \softplusNegPct\%。
+即软约束几乎零代价地消除了负值（$R^2$ 仅下降约 0.002），且验证集 $R^2$ 略升。
+因此生产模型应采用 softplus 或单调约束输出头；线性头的更高测试分数不能抵消物理不可行性。
+
+\subsection{消融与基线对照}
+去掉热力学组（$T,q,\mathrm{RH},p$）使验证 RMSE 增加 \ablThermoRmseDelta（$R^2$ 下降 \ablThermoRsqDelta）；
+去掉动力组（$u,v,w$）的 RMSE 变化仅 \ablDynRmseDelta（$R^2$ 略升 0.009），说明在这个目标定义下
+热力学状态是主要信息源，动力变量贡献有限。该结论与目标生成式一致，也提示比赛时间有限时应优先保证热力学特征与阈值结构正确。
+均值基线的 $R^2\approx0$，线性模型 \olsHoldRsq，选定模型 \holdRsq，复杂度提升有明确验证收益（图~\ref{fig:ablation}）；
+若未来引入物理约束神经网络，可参考 PINN 的残差损失思路~\cite{raissi2019}，并做全局敏感性分析~\cite{saltelli2008}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig13_ablation.pdf}
+\caption{特征组消融（验证集 RMSE 变化）。\label{fig:ablation}}
+\end{figure}
+
+\subsection{总量层面的验证}
+逐点 $R^2$ 好并不等于总量好。把留出年 2023 的逐点预测按式 (2) 的静力权重积分：
+年总量真值为 $\annualTrue$ m$^3$，预测为 $\annualPred$ m$^3$，相对偏差 \annualBiasPct\%；
+但逐时总量 $W(t)$ 的相对 RMSE（RMSE/均值）达 \totalRelRmsePct\%，时序相关系数 \totalCorr，逐月相对偏差标准差 \monthlyBiasStdPct\%。
+原因有三：同一时次 36 格点误差高度相关，积分不会平均；总量由少数高值时段主导；云水指数在部分时次全为 0，相对误差无定义。
+因此观测网与预算决策必须以总量误差为判据，不能只看逐点 $R^2$。
+
+\section{区域总量、季节性与观测网}
+\subsection{年总量与月气候态}
+按三层静力厚度（600--500、500--400、400--300 hPa，下层 $q_c$ 代表该层，300 hPa 不参与积分）计算：
+2019--2022 年总量分别为 $\annualNineteen$、$\annualTwenty$、$\annualTwentyOne$、$\annualTwentyTwo$ m$^3$，
+2023 年（留出）为 $\annualTwentyThree$ m$^3$。训练期均值 $\trainMeanAnnual$ m$^3$，
+2023 比均值高 \holdVsTrainPct\%，年际相对极差 \interannualSpreadPct\%。
+月气候态峰值在 \peakMonth{} 月、谷值在 \dryMonth{} 月，季节振幅 \seasonalAmp{} 倍（图~\ref{fig:totals}）。
+权重份额为 600 hPa \weightSixHundredPct\%、500 hPa \weightFiveHundredPct\%、400 hPa \weightFourHundredPct\%，
+三层几乎均等；因此“再加一层”的边际价值有限，而 300 hPa 虽不进入积分，却是重要的预测变量（消融中热力学组包含气压层）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig08_region_totals.pdf}
+\caption{区域年总量与月气候态。\label{fig:totals}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig09_layer_weight_maps.pdf}
+\caption{三层 3$\times$3 格点的权重份额。\label{fig:weights}}
+\end{figure}
+
+\subsection{留一站/留一层的边际价值}
+用忽略填充格点的面积加权估计量做留一分析（图~\ref{fig:loo}）：留一站使估计均值变化 \looMinPct\% 到 \looMaxPct\%；
+西南角 S01（27.5°N, 87.5°E）价值最大，东北角站点最小。留一层的影响更不对称：去掉 600 hPa 使总量下降 \looLevelSixPct\%，
+去掉 500 hPa 仅变化 \looLevelFivePct\%，去掉 400 hPa 上升 \looLevelFourPct\%。
+这不是说某一层可以删掉，而是说明观测网的“边际信息”主要来自低层与空间代表性，加站/加层应结合权重与代表性而非平均分配。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{fig11_loo_station.pdf}
+\caption{留一站对区域均值估计的影响。\label{fig:loo}}
+\end{figure}
+
+\section{预算配置：配比实验与定价}
+\subsection{固定规模配比实验}
+固定每臂训练规模 40000 行、测试集为 2021 年真实观测，只改变真实比例 $f\in\{0,0.25,0.5,0.75,1\}$。
+以区域总量 RMSE 为判据（表~\ref{tab:mix}、图~\ref{fig:mix}）：
+全仿真 $R_{\mathrm{sim}}=\rSim$ m$^3$，全真实 $R_{\mathrm{real}}=\rReal$ m$^3$，
+相对溢价 $\delta=(\rSim-\rReal)/\rSim=\deltaMix$，五臂相对散布 \spreadMix。
+由于 $\delta<\text{散布}$，正确结论是“\textbf{来源没有可测效应}”，而不是“真实数据更好”。
+
+\begin{table}[H]
+\centering\small
+\caption{固定训练规模的五臂配比实验（测试年 2021，以总量 RMSE 为判据）}
+\label{tab:mix}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+臂 & 真实比例 & 真实/仿真条数 & 总量 RMSE (m$^3$) & 逐点 $R^2$ \\
+\midrule
+E & 0.00 & 0 / 40000 & \armERmse & \armERsq \\
+D & 0.25 & 10000 / 30000 & \armDRmse & \armDRsq \\
+C & 0.50 & 20000 / 20000 & \armCRmse & \armCRsq \\
+B & 0.75 & 30000 / 10000 & \armBRmse & \armBRsq \\
+A & 1.00 & 40000 / 0 & \armARmse & \armARsq \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig10_mix_curve.pdf}
+\caption{误差—配比曲线：真实份额变化不产生超出散布的系统趋势。\label{fig:mix}}
+\end{figure}
+
+\subsection{定价规则与预算建议}
+设学习曲线 $R(n)\propto n^{-\alpha}$（$\alpha=0.5$），真实与合成单价之比为 $\rho$。
+同等花费下买 $n$ 条真实或 $\rho n$ 条合成；真实值得买当且仅当 $R_{\mathrm{real}}<R_{\mathrm{sim}}/\rho^{\alpha}$，
+即
+\begin{equation}
+\rho<\rho^\star=\left(\frac{R_{\mathrm{sim}}}{R_{\mathrm{real}}}\right)^{1/\alpha}=\rhoStar.
+\end{equation}
+题设单价 \priceRatio{} 大于 $\rhoStar$，因此预算应优先购买仿真能力：在 \budgetTotal{} 成本单位下，
+全部买真实约 \realSamples{} 条，全部买仿真约 \simSamples{} 条；但必须保留真实观测用于验证、共形校准与总量真值核对，
+不可把全部预算换成仿真。可执行规则：\emph{若 $c_{\mathrm{real}}/c_{\mathrm{sim}}<\rho^\star$ 则增购真实，否则增购仿真；
+同时保留至少一个独立真实年份用于校准与验收}。
+
+\section{与旧体系/参考结果的对照}
+旧体系（参考实现）报告：留出 $R^2$ 约 \refHoldRsq、总量溢价 $\delta$ 约 \refDelta、散布 \refSpread、$\rho^\star$ 约 \refRhoStar。
+本次重跑得到留出 $R^2=\holdRsq$、$\delta=\deltaMix$、散布 \spreadMix、$\rho^\star=\rhoStar$。
+差异来源包括：特征集加入气压层、MLP 结构/种子、五臂抽样不同、总量估计忽略填充格点等。
+方向一致（效率接近 1、溢价不超出散布、买仿真），数值差异在可解释范围内；我们不把旧答案当作标准答案，而是把它当作外部对照。
+同时，旧体系未给出区域版成稿论文，本文补齐了从数据到论文的完整链路。
+
+\section{优缺点与边界}
+\textbf{优点：} 时间切分严格；可达上界自算并解释口径差；模型竞争包含基线与多种族；验证覆盖 bootstrap、共形、误差分层、消融与总量传播；预算实验固定规模且报告散布。
+\textbf{缺点与边界：} 留出年仅一年，外推方差未做多年重复；3$\times$3 网格下空间变差函数/邻域检验退化（记为 NOT\_RUN）；
+目标量为模型定义量，不能当作真实云水含量；填充值处理虽不改变直接总量，但对模型抽样有影响；
+本文未运行空间统计与多年验证，也未对仿真器做完全逐位复刻（RH 重建差异已披露）；
+AI 仅用于代码辅助、文献辅助与写作润色，不代替实验与判断；若用于正式竞赛，须按当届规则核对页数、匿名与 AI 披露要求。
+
+\section{结论}
+\begin{enumerate}
+  \item 数据审计：真实表存在 \fillRealPct\% 零填充缺测，集中在部分站点/层/季节；热力学关系一致，RH 不应与 $T,q$ 同时当独立特征。
+  \item 仿真器：边缘分布基本通过，时间自相关被压低；历史产品可作对照但不可作为时间外推的唯一依据。
+  \item 模型：MLP（state7）在 2023 留出年达到 $R^2=\holdRsq$，与题目上界效率 \effEta；但负预测 \holdNegPct\%，softplus 头以约 0.002 的 $R^2$ 代价消除负值。
+  \item 总量：逐点好不等于总量好，总量相对 RMSE 达 \totalRelRmsePct\%；总量偏置小（\annualBiasPct\%）但逐时波动大。
+  \item 预算：真实数据溢价 $\delta=\deltaMix$ 小于散布 \spreadMix；$\rho^\star=\rhoStar<\priceRatio$，建议买仿真能力并保留真实观测做验证。
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\appendix
+\section{复现与数字溯源}
+所有脚本位于 \texttt{stress/E-2026-CWS/scripts/}，运行 \texttt{run\_all.sh} 可重跑；
+数值实现基于 NumPy~\cite{harris2020}、SciPy~\cite{virtanen2020} 与 Matplotlib~\cite{hunter2007}：
+数据审计（01）→ 仿真器审计（02）→ 模型竞争（03）→ 独立验证（04）→ 区域总量（05）→ 预算（06）→ 图（07）→ 非负约束（08）→ 数字宏（09）→ 论文审计（10）。
+每个脚本写出 \texttt{runs/.../manifest.json}（含输入/输出 SHA-256、种子、环境、git 状态）。
+本论文所有数字由 \texttt{paper/numbers.tex} 注入，来源标注在数字宏旁与 \texttt{paper/numbers.json} 中；
+主要数字与来源见表~\ref{tab:trace}。
+
+\begin{table}[H]
+\centering\small
+\caption{关键数字与代码/输出溯源}
+\label{tab:trace}
+\begin{tabular}{@{}lll@{}}
+\toprule
+数字 & 值 & 来源 \\
+\midrule
+留出 $R^2$ & \holdRsq & \texttt{outputs/model\_competition.csv} \\
+效率 $\eta$ & \effEta & \texttt{outputs/bootstrap\_ci.json} \\
+总量相对 RMSE & \totalRelRmsePct\% & \texttt{validation/total\_error.json} \\
+共形覆盖率 & \conformalCoverage & \texttt{validation/conformal.csv} \\
+配比 $\delta$ / 散布 & \deltaMix / \spreadMix & \texttt{outputs/budget\_decision.json} \\
+$\rho^\star$ & \rhoStar & \texttt{outputs/budget\_decision.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

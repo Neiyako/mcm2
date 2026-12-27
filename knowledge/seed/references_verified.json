@@ -1,0 +1,238 @@
+[
+  {
+    "key": "kunsch1989",
+    "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+    "doi": "10.1214/aos/1176347265",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Hans R. Kunsch"
+    ],
+    "year": 1989,
+    "venue": "The Annals of Statistics",
+    "type": "journal-article"
+  },
+  {
+    "key": "politis1994",
+    "title": "The Stationary Bootstrap",
+    "doi": "10.1080/01621459.1994.10476870",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Dimitris N. Politis",
+      "Joseph P. Romano"
+    ],
+    "year": 1994,
+    "venue": "Journal of the American Statistical Association",
+    "type": "journal-article"
+  },
+  {
+    "key": "vovk2005",
+    "title": "Algorithmic Learning in a Random World",
+    "doi": "10.1007/b106715",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [],
+    "year": 2005,
+    "venue": "",
+    "type": "book"
+  },
+  {
+    "key": "villani2009",
+    "title": "Optimal Transport",
+    "doi": "10.1007/978-3-540-71050-9",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Cédric Villani"
+    ],
+    "year": 2009,
+    "venue": "Grundlehren der mathematischen Wissenschaften",
+    "type": "book"
+  },
+  {
+    "key": "tibshirani1996",
+    "title": "Regression Shrinkage and Selection Via the Lasso",
+    "doi": "10.1111/j.2517-6161.1996.tb02080.x",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Robert Tibshirani"
+    ],
+    "year": 1996,
+    "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+    "type": "journal-article"
+  },
+  {
+    "key": "raissi2019",
+    "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+    "doi": "10.1016/j.jcp.2018.10.045",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "M. Raissi",
+      "P. Perdikaris",
+      "G.E. Karniadakis"
+    ],
+    "year": 2019,
+    "venue": "Journal of Computational Physics",
+    "type": "journal-article"
+  },
+  {
+    "key": "breiman2001",
+    "title": "Random Forests",
+    "doi": "10.1023/A:1010933404324",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Leo Breiman"
+    ],
+    "year": 2001,
+    "venue": "Machine Learning",
+    "type": "journal-article"
+  },
+  {
+    "key": "chen2016",
+    "title": "XGBoost",
+    "doi": "10.1145/2939672.2939785",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Tianqi Chen",
+      "Carlos Guestrin"
+    ],
+    "year": 2016,
+    "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "type": "proceedings-article"
+  },
+  {
+    "key": "saltelli2008",
+    "title": "Global Sensitivity Analysis. The Primer",
+    "doi": "10.1002/9780470725184",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Andrea Saltelli",
+      "Marco Ratto",
+      "Terry Andres",
+      "Francesca Campolongo",
+      "Jessica Cariboni",
+      "Debora Gatelli",
+      "Michaela Saisana",
+      "Stefano Tarantola"
+    ],
+    "year": 2007,
+    "venue": "",
+    "type": "monograph"
+  },
+  {
+    "key": "efron1993",
+    "title": "An Introduction to the Bootstrap",
+    "doi": "10.1007/978-1-4899-4541-9",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Bradley Efron",
+      "Robert J. Tibshirani"
+    ],
+    "year": 1993,
+    "venue": "",
+    "type": "book"
+  },
+  {
+    "key": "rasmussen2006",
+    "title": "Gaussian Processes for Machine Learning",
+    "doi": "10.7551/mitpress/3206.001.0001",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Carl Edward Rasmussen",
+      "Christopher K. I. Williams"
+    ],
+    "year": 2005,
+    "venue": "",
+    "type": "monograph"
+  },
+  {
+    "key": "boyd2004",
+    "title": "Convex Optimization",
+    "doi": "10.1017/CBO9780511804441",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Stephen Boyd",
+      "Lieven Vandenberghe"
+    ],
+    "year": 2004,
+    "venue": "",
+    "type": "monograph"
+  },
+  {
+    "key": "hastie2009",
+    "title": "The Elements of Statistical Learning",
+    "doi": "10.1007/978-0-387-84858-7",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Trevor Hastie",
+      "Robert Tibshirani",
+      "Jerome Friedman"
+    ],
+    "year": 2009,
+    "venue": "Springer Series in Statistics",
+    "type": "book"
+  },
+  {
+    "key": "harris2020",
+    "title": "Array programming with NumPy",
+    "doi": "10.1038/s41586-020-2649-2",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Charles R. Harris",
+      "K. Jarrod Millman",
+      "Stéfan J. van der Walt",
+      "Ralf Gommers",
+      "Pauli Virtanen",
+      "David Cournapeau",
+      "Eric Wieser",
+      "Julian Taylor"
+    ],
+    "year": 2020,
+    "venue": "Nature",
+    "type": "journal-article"
+  },
+  {
+    "key": "virtanen2020",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "doi": "10.1038/s41592-019-0686-2",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "Pauli Virtanen",
+      "Ralf Gommers",
+      "Travis E. Oliphant",
+      "Matt Haberland",
+      "Tyler Reddy",
+      "David Cournapeau",
+      "Evgeni Burovski",
+      "Pearu Peterson"
+    ],
+    "year": 2020,
+    "venue": "Nature Methods",
+    "type": "journal-article"
+  },
+  {
+    "key": "hunter2007",
+    "title": "Matplotlib: A 2D Graphics Environment",
+    "doi": "10.1109/MCSE.2007.55",
+    "verified": true,
+    "source": "Crossref",
+    "authors": [
+      "John D. Hunter"
+    ],
+    "year": 2007,
+    "venue": "Computing in Science &amp; Engineering",
+    "type": "journal-article"
+  }
+]

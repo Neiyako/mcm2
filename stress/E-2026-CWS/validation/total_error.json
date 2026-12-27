@@ -1,0 +1,10 @@
+{
+  "annual_true_m3": 60366935.26945484,
+  "annual_pred_m3": 61010833.060768455,
+  "annual_relative_bias": 0.010666398558076606,
+  "relative_rmse_to_mean": 0.48220483582270274,
+  "pearson_r_time": 0.8941888427848217,
+  "monthly_relative_bias_std": 0.03358605297482787,
+  "monthly_relative_bias_max_abs": 0.08829844057859097,
+  "n_steps": 1460
+}

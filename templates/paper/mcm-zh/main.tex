@@ -1,0 +1,63 @@
+% MCM 2.0 中文论文模板（ctexart）。编译：xelatex main.tex 两遍
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true}
+\captionsetup{font=small,labelfont=bf}
+\input{numbers.tex}
+
+\title{\textbf{题目：一句话说明问题、方法与主要结果}\\[4pt]\large 副标题}
+\author{队伍编号\\ \small 2026 年数学建模训练}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+摘要按四步写：问题与意义；模型与方法；关键定量结果（用宏，如 $R^2=\holdRsq$）；建议与边界。
+摘要中不使用未定义符号，不引用文献。
+\end{abstract}
+
+\section{引言}
+背景、问题、研究空白与本文贡献。文献必须真实可核验。
+
+\section{问题重述}
+用数学语言重述每个子问题，给出输入、输出与评价标准。
+
+\section{假设与符号}
+假设逐条给出理由；符号表含单位与口径约定。
+
+\section{数据描述与预处理}
+数据来源、缺失/异常/物理一致性审计与处理方案。
+
+\section{模型建立}
+每个模型回答：为什么建、假设、公式、参数、可识别性、求解与失效条件。
+
+\section{模型求解与结果}
+逐子问题报告结果，按顺序引用图表。
+
+\section{模型验证}
+独立验证：时间/空间外推、基线、残差、bootstrap、共形、消融、敏感性；每条给出阈值与判定。
+
+\section{敏感性分析}
+改变关键参数/假设，报告效应量与稳定性。
+
+\section{优缺点}
+优点、缺点与适用边界，不夸大。
+
+\section{结论}
+回答原问题，给出局限与推广。
+
+\begin{thebibliography}{9}
+\bibitem{example} 作者. 标题. 期刊, 年份. DOI/URL.
+\end{thebibliography}
+
+\appendix
+\section{可复现性与数字溯源}
+列出代码/数据位置、随机种子与数字—来源对照表。
+
+\end{document}

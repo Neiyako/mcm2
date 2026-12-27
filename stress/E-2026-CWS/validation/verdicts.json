@@ -1,0 +1,76 @@
+[
+  {
+    "check": "efficiency_eta",
+    "metric": 1.0147712554232002,
+    "ci": [
+      0.9839101178248595,
+      1.0449745469497826
+    ],
+    "threshold": "0.90 <= eta <= 1.10 (PASS), else CONDITIONAL/FAIL",
+    "verdict": "PASS",
+    "detail": "R2 / provided ceiling 0.6783"
+  },
+  {
+    "check": "total_relative_rmse",
+    "metric": 0.48220483582270274,
+    "threshold": "<=0.25 PASS, <=0.50 CONDITIONAL, >0.50 FAIL",
+    "verdict": "CONDITIONAL_PASS",
+    "detail": "per-step W error propagated from per-cell predictions"
+  },
+  {
+    "check": "conformal_coverage_global",
+    "metric": 0.8833350425597375,
+    "threshold": "|gap|<=0.05 PASS, <=0.10 CONDITIONAL",
+    "verdict": "PASS",
+    "detail": "nominal 0.90, width 3.906e-08"
+  },
+  {
+    "check": "conformal_coverage_group",
+    "metric": 0.9021228591939289,
+    "threshold": "|gap|<=0.05 PASS, <=0.10 CONDITIONAL",
+    "verdict": "PASS",
+    "detail": "Mondrian/group conditional by RH bins"
+  },
+  {
+    "check": "negative_prediction_rate",
+    "metric": 0.15395344067275152,
+    "threshold": "<=0.05 PASS, <=0.20 CONDITIONAL, >0.20 FAIL",
+    "verdict": "CONDITIONAL_PASS",
+    "detail": "physical non-negativity not enforced"
+  },
+  {
+    "check": "thermodynamic_consistency",
+    "metric": 0,
+    "threshold": "0 rows with |RH-100e/es|>1%",
+    "verdict": "PASS",
+    "detail": "audited in step 01"
+  },
+  {
+    "check": "baseline_gain",
+    "metric": 0.663047553791795,
+    "threshold": "validation R2 > 0 (mean baseline R2≈0)",
+    "verdict": "PASS",
+    "detail": "selected mlp / state7"
+  },
+  {
+    "check": "spatial_validation",
+    "metric": null,
+    "threshold": "3x3 grid minimum for variogram/neighborhood KS",
+    "verdict": "NOT_RUN",
+    "detail": "3x3 grid is degenerate for spatial validation (as stated in problem); no variogram claimed"
+  },
+  {
+    "check": "multi_year_holdout",
+    "metric": null,
+    "threshold": ">=3 independent holdout years",
+    "verdict": "NOT_RUN",
+    "detail": "only 2023 is held out"
+  },
+  {
+    "check": "conformal_domain_shift",
+    "metric": null,
+    "threshold": "calibration year 2020 vs test 2023 distribution shift assessed",
+    "verdict": "CONDITIONAL_PASS",
+    "detail": "group conformal partly mitigates; not a guarantee"
+  }
+]
