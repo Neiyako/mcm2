@@ -1,0 +1,35 @@
+# MCM 2.0 — 数学建模科研能力体系
+
+MCM 2.0 是对旧 MCM Skills 体系的整体重构：保留历史知识、论文、代码与有效经验，
+废弃旧技能架构，建立一套可验证、可复现、可迁移的数学建模科研基础设施。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `docs/` | 资产审计、架构、标准、压力测试、迁移与维护文档 |
+| `docs/standards/` | 六项全局标准（编码/绘图/数学符号/写作/实验/复现） |
+| `knowledge/` | 结构化知识库（SQLite + 可读条目 + 构建脚本） |
+| `skills/` | 新 MCM Skills（MCM-01 … MCM-12） |
+| `src/mcm2/` | 统一 Python 科研工具链 |
+| `templates/` | 学术绘图模板与论文模板 |
+| `stress/E-2026-CWS/` | E-2026-CWS 压力测试（数据、脚本、图、论文、报告） |
+| `agents/` | 多智能体角色与工作流契约 |
+| `history/` | 历史归档解压副本（不纳入 Git）与旧技能备份 |
+
+## 快速开始
+
+```bash
+cd /home/ayaka/projects/mcm-2.0
+python3 -m pip install -e .            # 安装 mcm2（本机已具备科学计算依赖）
+python3 knowledge/build_kb.py          # 构建知识库
+python3 -m mcm2.cli --help             # 工具链入口
+```
+
+## 原则
+
+1. 不编造论文、数据、DOI、实验结论。
+2. 先建立数学/统计基线，再逐级增加模型复杂度。
+3. 所有数字可追溯到 `results/` 的机器产物；论文数字由脚本注入。
+4. 未执行记为 `NOT_RUN`，不等于通过。
+5. 旧体系在完成迁移与验收后退役，备份保留在 `history/legacy-skills-20261227.tar.gz`。

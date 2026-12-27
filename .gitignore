@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+history/extracted/
+stress/E-2026-CWS/data/*.csv
+stress/E-2026-CWS/outputs/
+*.sqlite
+*.db
+!knowledge/mcm_knowledge.db

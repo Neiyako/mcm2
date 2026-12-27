@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcm2"
+version = "2.0.0"
+description = "MCM 2.0 mathematical-modeling research infrastructure: data audit, model competition, validation, plotting, reproducibility."
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
