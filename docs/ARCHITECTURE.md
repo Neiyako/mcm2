@@ -26,6 +26,8 @@ mcm-2.0/
 │   └── paper/{mcm-en,mcm-zh}/  可编译论文模板
 ├── stress/E-2026-CWS/          压力测试（数据/脚本/图/论文/QA）
 ├── agents/                     角色与任务 DAG
+├── catalog/                    Skills + MCP tools 收录列表（CATALOG.md / JSON）
+├── deploy/                     MCP 客户端配置示例
 ├── tests/                      单元测试（由用户运行）
 └── history/                    历史归档解压副本与旧技能备份（不进 Git）
 ```
@@ -54,6 +56,8 @@ mcm-2.0/
 - **优化层** `mcm2.optimization` / `algorithms`：LP/MILP、分配、背包 DP、网络流、Pareto、GA/PSO/SA/贝叶斯优化、数值积分/微分、蒙特卡洛、并行 map。
 - **表达层** `mcm2.plotting` / `report`：统一风格 + 18 模板；NumberLedger + LaTeX 审计。
 - **编排层** `mcm2.workflow`：角色与任务 DAG。
+- **接口层** `mcm2.mcp_server`：stdio MCP 服务，10 个工具（知识库检索/数据审计/回归/共形/论文审计/工作流/目录/环境）；
+  路径白名单 `MCM2_ALLOWED_ROOTS`，不写文件、不联网、无 shell。
 
 ## 5. 环境
 
