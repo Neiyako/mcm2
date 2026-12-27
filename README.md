@@ -21,9 +21,11 @@ MCM 2.0 是对旧 MCM Skills 体系的整体重构：保留历史知识、论文
 
 ```bash
 cd /home/ayaka/projects/mcm-2.0
-python3 -m pip install -e .            # 安装 mcm2（本机已具备科学计算依赖）
-python3 knowledge/build_kb.py          # 构建知识库
-python3 -m mcm2.cli --help             # 工具链入口
+python3 -m venv --system-site-packages .venv   # PEP 668: 使用项目 venv，复用系统科学计算包
+.venv/bin/pip install -e . --no-deps
+.venv/bin/python knowledge/build_kb.py         # 构建知识库
+.venv/bin/python -m mcm2.cli --help            # 工具链入口
+bash stress/E-2026-CWS/run_all.sh              # 复现压力测试（约数分钟）
 ```
 
 ## 原则
