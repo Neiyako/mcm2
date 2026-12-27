@@ -1,0 +1,10 @@
+{
+  "command": "/home/ayaka/projects/mcm-2.0/.venv/bin/python",
+  "args": ["-m", "mcm2.mcp_server"],
+  "cwd": "/home/ayaka/projects/mcm-2.0",
+  "env": {
+    "MCM2_ALLOWED_ROOTS": "/home/ayaka/projects/mcm-2.0:/home/ayaka/.openclaw/workspace"
+  },
+  "requestTimeoutMs": 30000,
+  "connectionTimeoutMs": 10000
+}

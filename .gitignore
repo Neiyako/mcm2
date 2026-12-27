@@ -21,3 +21,5 @@ history/legacy-skills-*.tar.gz
 stress/E-2026-CWS/paper/page-*.png
 stress/E-2026-CWS/outputs/runs/
 stress/E-2026-CWS/outputs/*.parquet
+
+*.egg-info/

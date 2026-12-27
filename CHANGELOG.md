@@ -3,6 +3,9 @@
 ## 2.0.0 — 2026-12-27
 
 ### Added
+- **MCP server** `mcm2.mcp_server`（stdio，10 工具）：知识库检索、数据审计、回归拟合、共形区间、论文审计、工作流、技能目录、绘图模板、环境信息；文件访问受 `MCM2_ALLOWED_ROOTS` 限制。
+- **生产部署**：`scripts/deploy_local.sh`、`install_skills.py`、`register_mcp.sh`、`healthcheck.py`、`mcp_smoke.py`、`Makefile`、`deploy/openclaw-mcp.json`、`docs/DEPLOYMENT.md`、`SECURITY.md`、MIT `LICENSE`。
+- **收录列表**：`catalog/CATALOG.md`、`catalog/skills.json`（12）、`catalog/mcp-tools.json`（10）。
 - 新工程 `mcm-2.0`：知识库、12 个 MCM Skills、统一 Python 工具链 `mcm2`、绘图/论文模板、压力测试。
 - `knowledge/mcm_knowledge.db`：75 条目（12 基础、18 模型 14 字段、16 算法、16 核验文献、4 数据集、9 失败案例、8 关系）。
 - 6 项全局标准：编码、绘图、数学符号、写作、实验、可复现。

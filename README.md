@@ -15,6 +15,9 @@ MCM 2.0 是对旧 MCM Skills 体系的整体重构：保留历史知识、论文
 | `templates/` | 学术绘图模板与论文模板 |
 | `stress/E-2026-CWS/` | E-2026-CWS 压力测试（数据、脚本、图、论文、报告） |
 | `agents/` | 多智能体角色与工作流契约 |
+| `catalog/` | Skills + MCP tools 收录列表（`CATALOG.md`、`skills.json`、`mcp-tools.json`） |
+| `scripts/` | 安装、部署、MCP 注册、目录生成、健康检查 |
+| `deploy/` | OpenClaw MCP 配置示例 |
 | `history/` | 历史归档解压副本（不纳入 Git）与旧技能备份 |
 
 ## 快速开始
@@ -27,6 +30,19 @@ python3 -m venv --system-site-packages .venv   # PEP 668: 使用项目 venv，�
 .venv/bin/python -m mcm2.cli --help            # 工具链入口
 bash stress/E-2026-CWS/run_all.sh              # 复现压力测试（约数分钟）
 ```
+
+## MCP 服务与一键部署
+
+```bash
+bash scripts/deploy_local.sh     # venv + 包 + 目录 + Skills + MCP 注册 + healthcheck
+openclaw mcp show mcm2
+openclaw mcp probe mcm2
+```
+
+- MCP server：`python -m mcm2.mcp_server`（stdio，10 个工具：知识库检索、数据审计、回归拟合、共形、论文审计、工作流等）。
+- 文件访问受 `MCM2_ALLOWED_ROOTS` 限制；服务不写文件、不联网、无 shell。
+- 收录列表：`catalog/CATALOG.md`；部署细节与排障见 `docs/DEPLOYMENT.md`。
+- 安全策略见 `SECURITY.md`。
 
 ## 原则
 

@@ -15,6 +15,7 @@
 | 7 E-2026-CWS 压力测试 | 完成（有 NOT_RUN 项） | `stress/E-2026-CWS/`、`docs/STRESS_TEST_REPORT.md`、`qa/qa_report.json` |
 | 8 旧 Skills 清理 | 完成 | `docs/MIGRATION_AND_RETIREMENT.md`、`history/legacy-skills-20261227.tar.gz` |
 | 9 测试/版本/维护 | 完成（pytest 未运行） | `docs/TEST_REPORT.md`、`CHANGELOG.md`、`docs/MAINTENANCE_PLAN.md` |
+| 10 生产化与 MCP 部署 | 完成 | `src/mcm2/mcp_server.py`、`catalog/`、`scripts/deploy_local.sh`、`docs/DEPLOYMENT.md`、OpenClaw MCP `mcm2` 已注册 |
 
 ## 当前数字锚点（E-2026-CWS）
 

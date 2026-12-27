@@ -5,8 +5,31 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mcm2"
 version = "2.0.0"
-description = "MCM 2.0 mathematical-modeling research infrastructure: data audit, model competition, validation, plotting, reproducibility."
+description = "MCM 2.0 mathematical-modeling research infrastructure: data audit, model competition, validation, plotting, reproducibility, and an MCP server."
+readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Neiyako" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+ml = ["scikit-learn>=1.4", "lightgbm>=4.0", "xgboost>=2.0", "torch>=2.0"]
+mcp = ["mcp>=2.0,<3"]
+all = [
+  "matplotlib>=3.7", "seaborn>=0.13", "plotly>=5.0",
+  "scikit-learn>=1.4", "lightgbm>=4.0", "xgboost>=2.0", "torch>=2.0",
+  "statsmodels>=0.14", "optuna>=3.0", "networkx>=3.0", "geopandas>=0.14",
+  "mcp>=2.0,<3",
+]
+
+[project.scripts]
+mcm2 = "mcm2.cli:main"
+mcm2-mcp = "mcm2.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
